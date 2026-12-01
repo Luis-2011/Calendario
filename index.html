@@ -348,6 +348,10 @@ const caja = document.getElementById("cajaWrap");
 caja.addEventListener("click", () => {
   if (caja.classList.contains("abriendo")) return;
   caja.classList.add("abriendo");
+  const musica = new Audio("musica.mp3");
+  musica.loop = true;
+  musica.volume = 0.3;
+  musica.play().catch(() => {});
   document.getElementById("contenido").classList.add("visible");
   setTimeout(() => document.getElementById("pantallaRegalo").classList.add("oculta"), 750);
 });
