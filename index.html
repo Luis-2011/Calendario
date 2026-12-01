@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calendario de Adviento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --fondo-centro: #5a1226;
+    --fondo-borde: #1f0610;
+    --dorado: #d9ab45;
+    --dorado-suave: #f0d28a;
+    --crema: #fdeee6;
+    --rojo-titulo: #cf3552;
+    --verde-kicker: #5fa282;
+    --tinta: #3a0d1a;
+    --cristal: rgba(255, 246, 240, 0.93);
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    color: var(--crema);
+    background: radial-gradient(ellipse at 50% 25%, var(--fondo-centro) 0%, #36091a 45%, var(--fondo-borde) 100%) fixed;
+    padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px);
+    overflow-x: hidden;
+  }
+  body.bloqueado { overflow: hidden; }
+
+  /* ---------- cielo tdo lo de arriba las estrellas y ezo ---------- */
+  #cielo { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+  .estrella {
+    position: absolute; color: var(--dorado); line-height: 1;
+    text-shadow: 0 0 8px rgba(240, 210, 138, 0.9), 0 0 18px rgba(217, 171, 69, 0.6);
+    animation: titilar ease-in-out infinite;
+  }
+  .punto {
+    position: absolute; border-radius: 50%; background: var(--dorado-suave);
+    box-shadow: 0 0 6px rgba(240, 210, 138, 0.9);
+    animation: titilar ease-in-out infinite;
+  }
+  @keyframes titilar { 0%,100% { opacity: 0.25; transform: scale(0.85); } 50% { opacity: 1; transform: scale(1.1); } }
+  .copo {
+    position: absolute; top: -20px; color: #fff; opacity: 0.75;
+    animation: caer linear infinite; text-shadow: 0 0 5px rgba(255,255,255,0.5);
+  }
+  @keyframes caer { to { transform: translateY(112vh) translateX(var(--drift, 0px)) rotate(300deg); } }
+
+  /* ---------- regalo regalito regalo ---------- */
+  #pantallaRegalo {
+    position: fixed; inset: 0; z-index: 30;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: radial-gradient(ellipse at 50% 40%, var(--fondo-centro), var(--fondo-borde) 80%);
+    text-align: center; padding: 24px;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+  }
+  #pantallaRegalo.oculta { opacity: 0; visibility: hidden; pointer-events: none; }
+  .titulo-regalo {
+    font-family: 'Mountains of Christmas', cursive; font-weight: 700;
+    color: var(--rojo-titulo); font-size: clamp(34px, 10vw, 50px); margin: 0 0 6px;
+    text-shadow: 0 2px 14px rgba(207, 53, 82, 0.5);
+  }
+  .subtitulo-regalo { font-size: 17px; font-style: italic; opacity: 0.85; margin: 0 0 34px; }
+  .caja-wrap { width: 170px; height: 170px; cursor: pointer; position: relative; filter: drop-shadow(0 0 24px rgba(217,171,69,0.35)); }
+  .caja-svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  .caja-wrap:not(.abriendo) { animation: flotar 2.6s ease-in-out infinite; }
+  .caja-wrap.abriendo .tapa  { animation: tapaSube 0.9s cubic-bezier(.3,.1,.3,1) forwards; }
+  .caja-wrap.abriendo .lazo  { animation: lazoSube 0.9s cubic-bezier(.3,.1,.3,1) forwards; }
+  .caja-wrap.abriendo .destello { animation: destello 1.1s ease-out forwards; }
+  @keyframes flotar { 0%,100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-9px) rotate(1deg); } }
+  @keyframes tapaSube { to { transform: translateY(-140px) rotate(-22deg); opacity: 0; } }
+  @keyframes lazoSube { to { transform: translateY(-150px); opacity: 0; } }
+  @keyframes destello { 0% { opacity: 0; transform: scale(0.2); } 35% { opacity: 1; } 100% { opacity: 0; transform: scale(2.6); } }
+  .destello { transform-origin: 100px 95px; }
+  .toca-texto { margin-top: 22px; font-size: 13px; letter-spacing: 4px; text-transform: uppercase; color: var(--dorado-suave); opacity: 0.8; font-family: Georgia, serif; }
+
+  /* ---------- contenido ---------- */
+  #contenido { position: relative; z-index: 2; opacity: 0; transition: opacity 1s ease 0.35s; padding: 0 16px; }
+  #contenido.visible { opacity: 1; }
+  header { text-align: center; padding: 30px 8px 6px; }
+  .kicker { letter-spacing: 7px; font-size: 13px; text-transform: uppercase; color: var(--verde-kicker); font-family: Georgia, serif; }
+  h1 {
+    font-family: 'Mountains of Christmas', cursive; font-weight: 700;
+    font-size: clamp(54px, 17vw, 78px); margin: 0; line-height: 1.05; color: var(--rojo-titulo);
+    text-shadow: 0 2px 0 #7a1226, 0 4px 18px rgba(207, 53, 82, 0.45);
+  }
+  .divisor { display: flex; align-items: center; justify-content: center; gap: 12px; color: var(--dorado); margin: 8px 0 10px; font-size: 15px; }
+  .divisor::before, .divisor::after { content: ""; height: 1px; width: 56px; background: linear-gradient(90deg, transparent, var(--dorado)); }
+  .divisor::after { transform: scaleX(-1); }
+  .para { font-size: 22px; font-style: italic; margin: 4px 0 12px; color: var(--dorado-suave); }
+  .intro { font-size: 17px; line-height: 1.55; max-width: 360px; margin: 0 auto; opacity: 0.92; }
+
+  .grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+    max-width: 440px; margin: 30px auto 40px;
+  }
+  .puerta {
+    aspect-ratio: 1; border-radius: 14px; cursor: pointer; position: relative; overflow: hidden;
+    border: 1.5px solid var(--dorado);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    font-family: 'Cormorant Garamond', serif; color: var(--dorado-suave);
+    background: linear-gradient(160deg, #8a1a3a 0%, #4a0b1c 100%);
+    box-shadow: 0 3px 0 rgba(217,171,69,0.85), 0 8px 16px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.18);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .puerta::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(circle at 28% 18%, rgba(255,255,255,0.22), transparent 55%);
+  }
+  .puerta:nth-child(4n+2) { background: linear-gradient(160deg, #23684a 0%, #0f3527 100%); }
+  .puerta:nth-child(4n+3) { background: linear-gradient(160deg, #a52a46 0%, #5a1226 100%); }
+  .puerta:nth-child(4n)   { background: linear-gradient(160deg, #96418f 0%, #4a1a47 100%); }
+  .puerta:active:not(.bloqueada) { transform: translateY(2px); box-shadow: 0 1px 0 rgba(217,171,69,0.85), 0 4px 8px rgba(0,0,0,0.45); }
+  .puerta .icono { font-size: 24px; line-height: 1; position: relative; z-index: 1; }
+  .puerta .numero { font-size: 18px; font-weight: 600; position: relative; z-index: 1; }
+  .puerta.bloqueada { opacity: 0.5; cursor: not-allowed; filter: saturate(0.6) brightness(0.8); }
+  .puerta.abierta::after {
+    content: "✓"; position: absolute; top: 5px; right: 8px; font-size: 14px; font-weight: 700;
+    color: var(--dorado-suave); z-index: 1; text-shadow: 0 0 8px rgba(240,210,138,0.8);
+  }
+  footer { text-align: center; padding-bottom: 40px; font-size: 14px; font-style: italic; opacity: 0.55; }
+
+  /* ---------- tarjeta del mensaje ---------- */
+  .modal {
+    position: fixed; inset: 0; z-index: 20; display: none;
+    align-items: center; justify-content: center; padding: 24px;
+    background: rgba(20, 4, 10, 0.62); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+  }
+  .modal.visible { display: flex; }
+  .tarjeta-wrap { position: relative; width: 100%; max-width: 360px; padding-top: 40px; animation: aparecer 0.35s ease; }
+  @keyframes aparecer { from { opacity: 0; transform: translateY(14px) scale(0.96); } to { opacity: 1; transform: none; } }
+  .tarjeta {
+    background: var(--cristal); color: var(--tinta); border-radius: 22px;
+    padding: 46px 24px 24px; text-align: center;
+    box-shadow: 0 18px 44px rgba(0,0,0,0.5), inset 0 0 0 1px rgba(217,171,69,0.35);
+    max-height: calc(100dvh - 120px); overflow-y: auto;
+  }
+  .insignia {
+    position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+    width: 80px; height: 80px; border-radius: 50%; z-index: 2;
+    display: flex; align-items: center; justify-content: center; font-size: 38px;
+    background: radial-gradient(circle at 35% 30%, #ffc2c9, #ef8d9c);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.35), 0 0 0 4px rgba(255,246,240,0.9);
+  }
+  .cerrar-x {
+    position: absolute; top: 56px; right: 14px; z-index: 3;
+    width: 34px; height: 34px; border-radius: 50%; border: none; cursor: pointer;
+    background: rgba(58,13,26,0.12); color: var(--tinta); font-size: 18px; line-height: 1;
+  }
+  .fecha { font-family: Georgia, serif; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: #a8791f; }
+  .titulo-dia { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 30px; margin: 6px 0 10px; color: #2a0911; }
+  .foto {
+    width: 100%; min-height: 150px; border-radius: 14px; overflow: hidden;
+    background: linear-gradient(160deg, #f3dfe4, #e7c9d1); border: 1.5px dashed #d3a0ae;
+    display: flex; align-items: center; justify-content: center; font-size: 58px;
+  }
+  .foto img { width: 100%; height: auto; max-height: 55vh; object-fit: contain; display: block; }
+  .mensaje { font-size: 19px; line-height: 1.5; font-weight: 500; margin: 6px 0 2px; }
+</style>
+</head>
+<body>
+
+<div id="cielo"></div>
+
+<div id="pantallaRegalo">
+  <div class="titulo-regalo">Para ti ,mi amorchiwi :3</div>
+  <p class="subtitulo-regalo">tocalo <3</p>
+  <div class="caja-wrap" id="cajaWrap">
+    <svg class="caja-svg" viewBox="0 0 200 200">
+      <g class="destello"><circle cx="100" cy="95" r="52" fill="#fff3c9"/></g>
+      <rect x="38" y="96" width="124" height="82" rx="7" fill="#8a1a3a"/>
+      <rect x="38" y="96" width="124" height="82" rx="7" fill="url(#brillo)"/>
+      <rect x="86" y="96" width="28" height="82" fill="#d9ab45"/>
+      <g class="tapa">
+        <rect x="32" y="68" width="136" height="30" rx="7" fill="#a52a46"/>
+        <rect x="32" y="68" width="136" height="30" rx="7" fill="url(#brillo)"/>
+        <rect x="86" y="68" width="28" height="30" fill="#d9ab45"/>
+      </g>
+      <g class="lazo">
+        <path d="M100 68 C 68 30, 48 40, 58 62 C 66 74, 92 70, 100 68 Z" fill="#e8bd55"/>
+        <path d="M100 68 C 132 30, 152 40, 142 62 C 134 74, 108 70, 100 68 Z" fill="#e8bd55"/>
+        <circle cx="100" cy="66" r="10" fill="#c89b3c"/>
+      </g>
+      <defs>
+        <linearGradient id="brillo" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fff" stop-opacity="0.18"/>
+          <stop offset="1" stop-color="#000" stop-opacity="0.18"/>
+        </linearGradient>
+      </defs>
+    </svg>
+  </div>
+  <p class="toca-texto">toca la caja</p>
+</div>
+
+<div id="contenido">
+  <header>
+    <div class="kicker">Tu calendario de</div>
+    <h1 id="titulo"></h1>
+    <div class="divisor">❄</div>
+    <div class="para" id="para"></div>
+    <p class="intro" id="intro"></p>
+  </header>
+  <div class="grid" id="grid"></div>
+  <footer>Feliz navidad mi preciosita :33</footer>
+</div>
+
+<div class="modal" id="modal">
+  <div class="tarjeta-wrap">
+    <div class="insignia" id="mIcono"></div>
+    <button class="cerrar-x" id="cerrarX" aria-label="Cerrar">✕</button>
+    <div class="tarjeta">
+      <div class="fecha" id="mFecha"></div>
+      <div class="titulo-dia" id="mTitulo"></div>
+      <div class="foto" id="mFoto"></div>
+      <div class="mensaje" id="mMensaje"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+	Omg el contenido (bardales del futuro acuerdate de poner el modo prueba en false para que tu mujer no lo abra atnes de tiempo oie amor, si esk estas viendo esto no critiques hay un error pro lo de css supogno si lees esto dime "miawiwwiwiwiwi" chi 
+   ============================================================ */
+const ICONOS = ["🐺","🫰🏻","😍","💜","😉","😂","🪿","🥰","🩷","🤩","😞","🥺"];
+
+const CONFIG = {
+  titulo: "Adviento",
+  para: "Para: el amor de mi vida (ozea Ashley Juliana Vargas Vega)",
+  intro: "Mi amor, talvez io no tenga plata para conseguirte un calendario de adviento real, pero puedo hacerte uno con lo que puedo hacer :3, abre uno cada dia",
+  año: 2026,
+  modoPrueba: false,
+dias: [
+  { titulo: "Nuestros inicios 1", texto: "Mi amor, cuando te conoci yo era un lobo solitario auuu pero viniste a mi vida y la mejoraste demasiado mailov, nunca olvidare el dia en el que nos conocimos porque ahi conoci al amor de mi vida, a mi mujer, a la madre de mis hijos :3, sabes espero quedarme contigo hasta el final porque dese que te conoci senti algo muy bonito que nos conectaba a los dos, aun recuerdo cuando nos estabamos conociendo y yo me sentia muy feliz porque sabia qeu estaba conociando a una persona maravillosa como mi noviecita hermosa, nunca dudes de mi amor porque desde el momento en el que te conoci te ame, y nunca deje ni dejare de hacerlo mi princesita", foto: "https://i.ibb.co/S7d6XmpL/Dise-o-sin-t-tulo.png" },
+  { titulo: "Placeholder 2", texto: "placeholder día 2: mensajebnitojeje", foto: "🍎" },
+  { titulo: "Placeholder 3", texto: "placeholder día 3: amensajebnitojeje", foto: "🍇" },
+  { titulo: "Placeholder 4", texto: "placeholder día 4: mensajebnitojeje", foto: "🍓" },
+  { titulo: "Placeholder 5", texto: "placeholder día 5: mensajebnitojeje", foto: "🍉" },
+  { titulo: "Placeholder 6", texto: "placeholder día 6: mensajebnitojeje", foto: "🍍" },
+  { titulo: "Placeholder 7", texto: "placeholder día 7: mensajebnitojeje", foto: "🥝" },
+  { titulo: "Placeholder 8", texto: "placeholder día 8: mensajebnitojeje", foto: "🍒" },
+  { titulo: "Placeholder 9", texto: "placeholder día 9: mensajebnitojeje", foto: "🍑" },
+  { titulo: "Placeholder 10", texto: "placeholder día 10: mensajebnitojeje", foto: "🥭" },
+  { titulo: "Placeholder 11", texto: "placeholder día 11: mensajebnitojeje", foto: "🍋" },
+  { titulo: "Placeholder 12", texto: "placeholder día 12: mensajebnitojeje", foto: "🥥" },
+  { titulo: "Placeholder 13", texto: "placeholder día 13: mensajebnitojeje", foto: "🫐" },
+  { titulo: "Placeholder 14", texto: "placeholder día 14: mensajebnitojeje", foto: "🍐" },
+  { titulo: "Placeholder 15", texto: "placeholder día 15: mensajebnitojeje", foto: "🥑" },
+  { titulo: "Placeholder 16", texto: "placeholder día 16: aquí va  mensaje", foto: "🍅" },
+  { titulo: "Placeholder 17", texto: "placeholder día 17: aquí va  mensaje", foto: "🥕" },
+  { titulo: "Placeholder 18", texto: "placeholder día 18: aquí va mensaje", foto: "🌽" },
+  { titulo: "Placeholder 19", texto: "placeholder día 19: aquí va  mensaje", foto: "🍄" },
+  { titulo: "Placeholder 20", texto: "placeholder día 20: aquí va  mensaje", foto: "🥦" },
+  { titulo: "Placeholder 21", texto: "placeholder día 21: aquí va  mensaje", foto: "🍠" },
+  { titulo: "Placeholder 22", texto: "placeholder día 22: aquí va  mensaje", foto: "🥐" },
+  { titulo: "Placeholder 23", texto: "placeholder día 23: aquí va mensaje", foto: "🍩" },
+  { titulo: "Placeholder 24", texto: "placeholder día 24: aquí va mensaje", foto: "🍪" }
+],
+};
+/* ============================================================ */
+
+/* --- cielo --- */
+(function () {
+  const cielo = document.getElementById("cielo");
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const grande = document.createElement("div");
+  grande.className = "estrella"; grande.textContent = "✦";
+  grande.style.cssText = "left:7%;top:7%;font-size:50px;animation-duration:4s";
+  cielo.appendChild(grande);
+  for (let i = 0; i < 10; i++) {
+    const e = document.createElement("div");
+    e.className = "estrella"; e.textContent = "✦";
+    e.style.left = rnd(3, 95) + "%"; e.style.top = rnd(2, 95) + "%";
+    e.style.fontSize = rnd(10, 22) + "px";
+    e.style.animationDuration = rnd(2.5, 5.5) + "s"; e.style.animationDelay = "-" + rnd(0, 5) + "s";
+    cielo.appendChild(e);
+  }
+  for (let i = 0; i < 34; i++) {
+    const p = document.createElement("div");
+    p.className = "punto";
+    const t = rnd(2, 4.5);
+    p.style.width = p.style.height = t + "px";
+    p.style.left = rnd(1, 99) + "%"; p.style.top = rnd(1, 99) + "%";
+    p.style.animationDuration = rnd(2, 6) + "s"; p.style.animationDelay = "-" + rnd(0, 6) + "s";
+    cielo.appendChild(p);
+  }
+  const copos = ["❄", "❅", "❆"];
+  const n = window.innerWidth < 500 ? 16 : 26;
+  for (let i = 0; i < n; i++) {
+    const c = document.createElement("div");
+    c.className = "copo"; c.textContent = copos[i % 3];
+    c.style.left = rnd(0, 100) + "vw"; c.style.fontSize = rnd(10, 22) + "px";
+    c.style.setProperty("--drift", rnd(-40, 40) + "px");
+    c.style.animationDuration = rnd(9, 18) + "s"; c.style.animationDelay = "-" + rnd(0, 14) + "s";
+    cielo.appendChild(c);
+  }
+})();
+
+/* --- fecha y desbloqueo --- */
+const hoy = new Date();
+const diaDeHoy = (hoy.getFullYear() === CONFIG.año && hoy.getMonth() === 11) ? hoy.getDate()
+  : (hoy.getFullYear() > CONFIG.año || (hoy.getFullYear() === CONFIG.año && hoy.getMonth() > 11)) ? 25 : 0;
+const abierto = dia => CONFIG.modoPrueba || dia <= diaDeHoy;
+
+document.getElementById("titulo").textContent = CONFIG.titulo;
+document.getElementById("para").textContent = CONFIG.para;
+document.getElementById("intro").textContent = CONFIG.intro;
+
+const modal = document.getElementById("modal");
+function cerrarModal() { modal.classList.remove("visible"); document.body.classList.remove("bloqueado"); }
+
+function ponerFoto(el, foto) {
+  el.innerHTML = "";
+  if (!foto) { el.style.display = "none"; return; }
+  el.style.display = "flex";
+  if (foto.startsWith("http")) { const im = document.createElement("img"); im.src = foto; im.alt = ""; el.appendChild(im); }
+  else el.textContent = foto;
+}
+
+const grid = document.getElementById("grid");
+CONFIG.dias.forEach((item, i) => {
+  const dia = i + 1, icono = ICONOS[i % ICONOS.length];
+  const b = document.createElement("button");
+  b.className = "puerta";
+  b.innerHTML = `<span class="icono">${icono}</span><span class="numero">${dia}</span>`;
+  if (!abierto(dia)) { b.classList.add("bloqueada"); b.title = "Se abre el " + dia + " de diciembre"; }
+  b.addEventListener("click", () => {
+    if (!abierto(dia)) return;
+    b.classList.add("abierta");
+    document.getElementById("mIcono").textContent = icono;
+    document.getElementById("mFecha").textContent = dia + " de diciembre";
+    document.getElementById("mTitulo").textContent = item.titulo || "";
+    ponerFoto(document.getElementById("mFoto"), item.foto);
+    document.getElementById("mMensaje").textContent = item.texto;
+    modal.classList.add("visible"); document.body.classList.add("bloqueado");
+  });
+  grid.appendChild(b);
+});
+
+document.getElementById("cerrarX").addEventListener("click", cerrarModal);
+modal.addEventListener("click", e => { if (e.target === modal) cerrarModal(); });
+
+/* --- apertura del regalo --- */
+const caja = document.getElementById("cajaWrap");
+caja.addEventListener("click", () => {
+  if (caja.classList.contains("abriendo")) return;
+  caja.classList.add("abriendo");
+  document.getElementById("contenido").classList.add("visible");
+  setTimeout(() => document.getElementById("pantallaRegalo").classList.add("oculta"), 750);
+});
+</script>
+</body>
+</html>
