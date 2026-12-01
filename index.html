@@ -351,7 +351,7 @@ caja.addEventListener("click", () => {
   const musica = new Audio("musica.mp3");
   musica.loop = true;
   musica.volume = 0.3;
-  musica.play().catch(() => {});
+  musica.play().catch(e => alert("Error de audio: " + e.message));
   document.getElementById("contenido").classList.add("visible");
   setTimeout(() => document.getElementById("pantallaRegalo").classList.add("oculta"), 750);
 });
