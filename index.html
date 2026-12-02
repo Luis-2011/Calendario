@@ -20,7 +20,7 @@
     --cristal: rgba(255, 246, 240, 0.93);
     color-scheme: dark;
   }
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+- { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; min-height: 100%; }
   body {
     font-family: 'Cormorant Garamond', Georgia, serif;
@@ -160,6 +160,28 @@
   }
   .foto img { width: 100%; height: auto; max-height: 55vh; object-fit: contain; display: block; }
   .mensaje { font-size: 19px; line-height: 1.5; font-weight: 500; margin: 6px 0 2px; }
+  .contador { text-align: center; margin: 30px auto 10px; padding: 16px; max-width: 320px; border-radius: 16px; border: 1px solid rgba(217,171,69,0.4); background: rgba(0,0,0,0.2); }
+  .contador-titulo { font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: var(--verde-kicker); font-family: Georgia, serif; }
+  .contador-num { font-family: 'Playfair Display', Georgia, serif; font-size: 34px; font-weight: 700; color: var(--dorado-suave); margin: 4px 0; }
+  .contador-hora { font-size: 16px; color: var(--crema); opacity: 0.85; }
+.mascota-zona { text-align: center; margin: 36px auto 10px; max-width: 300px; }
+.burbuja { position: relative; display: flex; align-items: center; justify-content: center; min-height: 64px; max-width: 260px; margin: 0 auto 16px; padding: 12px 16px; background: var(--cristal); color: var(--tinta); border-radius: 18px; font-size: 18px; font-weight: 600; line-height: 1.35; box-shadow: 0 8px 22px rgba(0,0,0,0.4), inset 0 0 0 1px rgba(217,171,69,0.35); opacity: 0; transform: translateY(8px) scale(0.92); transition: opacity 0.25s, transform 0.25s; pointer-events: none; }
+.burbuja.visible { opacity: 1; transform: none; }
+.burbuja::after { content: ""; position: absolute; bottom: -9px; left: 50%; margin-left: -9px; border: 9px solid transparent; border-top-color: var(--cristal); border-bottom: 0; }
+.mascota-img { display: block; margin: 0 auto; max-width: 170px; max-height: 200px; width: auto; height: auto; cursor: pointer; user-select: none; -webkit-user-drag: none; filter: drop-shadow(0 5px 8px rgba(0,0,0,0.45)); animation: mascotaFlota 4.2s ease-in-out infinite; }
+.mascota-img.salta { animation: mascotaSalta 0.42s ease-out; }
+@keyframes mascotaFlota {
+  0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+  45% { transform: translateY(-2.5px) rotate(1.5deg); }
+  75% { transform: translateY(-1px) rotate(-0.8deg); }
+}
+@keyframes mascotaSalta {
+  0% { transform: rotate(0deg) scale(1); }
+  25% { transform: rotate(-6deg) scale(1.04, 0.96); }
+  55% { transform: rotate(5deg) translateY(-5px) scale(0.98, 1.02); }
+  80% { transform: rotate(-2deg) translateY(-1px); }
+  100% { transform: rotate(0deg) scale(1); }
+}
 </style>
 </head>
 <body>
@@ -205,6 +227,11 @@
     <p class="intro" id="intro"></p>
   </header>
   <div class="grid" id="grid"></div>
+  <div id="contador" class="contador"></div>
+  <div id="mascotaZona" class="mascota-zona" style="display:none">
+    <div id="burbuja" class="burbuja"></div>
+    <img id="mascotaImg" class="mascota-img" alt="">
+  </div>
   <footer>Feliz navidad mi preciosita :33</footer>
 </div>
 
@@ -232,11 +259,25 @@ const CONFIG = {
   para: "Para: el amor de mi vida (ozea Ashley Juliana Vargas Vega)",
   intro: "Mi amor, talvez io no tenga plata para conseguirte un calendario de adviento real, pero puedo hacerte uno con lo que puedo hacer :3, abre uno cada dia",
   año: 2026,
+  mascota: "https://i.ibb.co/WNbpWk9q/fefi.png",
+  frases: [
+    "Añaseo, soy felix jeje, dile a Bardales que lo amas mucho mucho",
+    "Oiee, tu esposito me dijo que te ama mucho",
+    "Tu esposito sufrio mucho haciendo esto :c (se va a quedar calvo)",
+    "Sigue dandole klik jeje, soy felix obvio ño soy bardale",
+    "OYEE bardales m dijo que ya quiere casarse contigo",
+    "Añaseoooo t compro un vuelo a corea?",
+    "Soy Felix y estos son mis bosques",
+    "Bardales dice que el 3 de diciembre pondra algo mas (No le creas, solamente añadiendo esto ya se cansó :c)",
+    "De hecho esta pagina web esta hecha 90% a mano, la parte interna la hizo bardales mediante javascript y la parte externa la deocracion ya niamciones busco una plantilla aunque ni eso porque le falló",
+    "Tu esposito tuvo que buscar un madafakin tutorial para poder poner el contador"
+  ],
+  desde: "2025-09-28T02:00:00-05:00",
   modoPrueba: false,
 dias: [
-  { titulo: "Nuestros inicios 1", texto: "Mi amor, cuando te conoci yo era un lobo solitario auuu pero viniste a mi vida y la mejoraste demasiado mailov, nunca olvidare el dia en el que nos conocimos porque ahi conoci al amor de mi vida, a mi mujer, a la madre de mis hijos :3, sabes espero quedarme contigo hasta el final porque dese que te conoci senti algo muy bonito que nos conectaba a los dos, aun recuerdo cuando nos estabamos conociendo y yo me sentia muy feliz porque sabia qeu estaba conociando a una persona maravillosa como mi noviecita hermosa, nunca dudes de mi amor porque desde el momento en el que te conoci te ame, y nunca deje ni dejare de hacerlo mi princesita", foto: "https://i.ibb.co/S7d6XmpL/Dise-o-sin-t-tulo.png" },
-  { titulo: "Placeholder 2", texto: "placeholder día 2: mensajebnitojeje", foto: "🍎" },
-  { titulo: "Placeholder 3", texto: "placeholder día 3: amensajebnitojeje", foto: "🍇" },
+  { titulo: "Nuestros inicios ", texto: "Mi amor, cuando te conoci yo era un lobo solitario auuu pero viniste a mi vida y la mejoraste demasiado mailov, nunca olvidare el dia en el que nos conocimos porque ahi conoci al amor de mi vida, a mi mujer, a la madre de mis hijos :3, sabes espero quedarme contigo hasta el final porque dese que te conoci senti algo muy bonito que nos conectaba a los dos, aun recuerdo cuando nos estabamos conociendo y yo me sentia muy feliz porque sabia qeu estaba conociando a una persona maravillosa como mi noviecita hermosa, nunca dudes de mi amor porque desde el momento en el que te conoci te ame, y nunca deje ni dejare de hacerlo mi princesita", foto: "https://i.ibb.co/S7d6XmpL/Dise-o-sin-t-tulo.png" },
+  { titulo: "El amor que siento hacia tí", texto: "Sabias algo? El amor que siento hacia ti es infinito porque cada dia te amo mas y mas, sabes eres la unica persona a la que le hablo tanto, lit nos hablamos diario mi amor, y la verdad yo soy tan feliz a tu lado mi amor :3, sabes nunca dudes de mmi amor hacia ti ya que mi manera de demosstrarlo es abarzandote y estar cerca de it, y yo soy tu chicle cariño :3. Ademas no puedo esperar mas a ya casarnos y verte con tu vestidito ASIKDJASKDCA, sabes nos conocimos desde 1 de secundaria y ya quiero dedicrle a nuestros nietos eso, y mi amor amo besarte en la frentesita bonita que tienes y amo cuanedo te pones en mik hombrito amo nuestrs abrazos, besos, mimos, amo todo de ti cariño amo todo lo que te incluye, amo ser tu novio y futuro esposo, amo verte riendote como lo hice hoy jeje t hice cosquilllas se t salio la kaka. Nunca dejes de amarme pork si lo haces estaria modo perrito abandonado amandote :c, nunca dejes de ser tu misma si mi amor? porque tal como eres , eres perfecta y no requieres cambiar nada de ti, jeje nos vemos el 3 de diciembre por cierto puse los emojis q dijiste para los dias del calendario JASJS y voy a intentar escribir el texto segun el emoji,  te amo nos vemos el 3 de diciembre muakmuak(t acuerdas q deciamos muak a los besitos jeje esq bueno almenos io tenia wewecha d decir amor m das besito? jeje) te amo muakmuak kieromuaks biebiemiamor biebi no biebie no nono si, asta el 3 de diciembre mailovovovvovovv :3 ", foto: "https://i.ibb.co/3P1LGkP/Uw-U.jpg" },
+  { titulo: "Cada dia me enamoro mas", texto: "placeholder día 3: amensajebnitojeje", foto: "🍇" },
   { titulo: "Placeholder 4", texto: "placeholder día 4: mensajebnitojeje", foto: "🍓" },
   { titulo: "Placeholder 5", texto: "placeholder día 5: mensajebnitojeje", foto: "🍉" },
   { titulo: "Placeholder 6", texto: "placeholder día 6: mensajebnitojeje", foto: "🍍" },
@@ -342,7 +383,48 @@ CONFIG.dias.forEach((item, i) => {
 
 document.getElementById("cerrarX").addEventListener("click", cerrarModal);
 modal.addEventListener("click", e => { if (e.target === modal) cerrarModal(); });
-
+/* --- contador de días juntos --- */
+(function () {
+  const inicio = new Date(CONFIG.desde);
+  const cont = document.getElementById("contador");
+  function actualizar() {
+    let ms = Date.now() - inicio.getTime();
+    if (ms < 0) ms = 0;
+    const d = Math.floor(ms / 86400000);
+    const h = Math.floor((ms % 86400000) / 3600000);
+    const m = Math.floor((ms % 3600000) / 60000);
+    const s = Math.floor((ms % 60000) / 1000);
+    cont.innerHTML = `<div class="contador-titulo">Juntos desde hace</div><div class="contador-num">${d} días</div><div class="contador-hora">${h} h · ${m} min · ${s} s</div>`;
+  }
+  actualizar();
+  setInterval(actualizar, 1000);
+})();
+/* --- mascota --- */
+(function () {
+  const zona = document.getElementById("mascotaZona");
+  const img = document.getElementById("mascotaImg");
+  const burbuja = document.getElementById("burbuja");
+  if (!CONFIG.mascota || !CONFIG.frases || !CONFIG.frases.length) return;
+  img.src = CONFIG.mascota;
+  zona.style.display = "block";
+  let ultima = -1, timer;
+  img.addEventListener("click", () => {
+    let i;
+    do { i = Math.floor(Math.random() * CONFIG.frases.length); }
+    while (i === ultima && CONFIG.frases.length > 1);
+    ultima = i;
+    burbuja.textContent = CONFIG.frases[i];
+    burbuja.classList.add("visible");
+    img.classList.remove("salta");
+    void img.offsetWidth;
+    img.classList.add("salta");
+    clearTimeout(timer);
+    timer = setTimeout(() => burbuja.classList.remove("visible"), 4500);
+  });
+  img.addEventListener("animationend", e => {
+    if (e.animationName === "mascotaSalta") img.classList.remove("salta");
+  });
+})();
 /* --- apertura del regalo --- */
 const caja = document.getElementById("cajaWrap");
 caja.addEventListener("click", () => {
