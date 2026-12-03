@@ -20,7 +20,7 @@
     --cristal: rgba(255, 246, 240, 0.93);
     color-scheme: dark;
   }
-- { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; min-height: 100%; }
   body {
     font-family: 'Cormorant Garamond', Georgia, serif;
@@ -182,6 +182,11 @@
   80% { transform: rotate(-2deg) translateY(-1px); }
   100% { transform: rotate(0deg) scale(1); }
 }
+.mascotas-extra { display: flex; gap: 14px; justify-content: center; max-width: 360px; margin: 8px auto 10px; }
+.mascota-col { flex: 1; min-width: 0; text-align: center; }
+.mascota-col .burbuja { max-width: 100%; font-size: 15px; min-height: 58px; padding: 10px 12px; }
+.mascota-col .mascota-img { max-width: 100%; max-height: 150px; }
+.mascota-emoji { font-size: 84px; line-height: 1.1; }
 </style>
 </head>
 <body>
@@ -232,6 +237,7 @@
     <div id="burbuja" class="burbuja"></div>
     <img id="mascotaImg" class="mascota-img" alt="">
   </div>
+  <div id="mascotasExtra" class="mascotas-extra"></div>
   <footer>Feliz navidad mi preciosita :33</footer>
 </div>
 
@@ -259,6 +265,53 @@ const CONFIG = {
   para: "Para: el amor de mi vida (ozea Ashley Juliana Vargas Vega)",
   intro: "Mi amor, talvez io no tenga plata para conseguirte un calendario de adviento real, pero puedo hacerte uno con lo que puedo hacer :3, abre uno cada dia",
   año: 2026,
+  mascotas: [
+    {
+      img: "https://i.ibb.co/v6JBRrYj/ileneledifinonfantcuatromil.png",
+frases: [
+        "OLAAA soy tu esposito real, estoy atrapado en esta pagina porfavor no la cierres si la cierro me muero :c",
+        "Jeje por si no sabias este tiene mas de 14 dialogos, espero tengas paciencia para verlos todos",
+        "Nunca me dejes chi 🥺?",
+        "De hecho intente subir enorme ñam pero no pude porque si no me baneaban la cuenta 🤓",
+        "Te amo con toda mi alma mi niña de mi corazon",
+        "Esto me recuerda a lo que le paso a jax ",
+        "Tengo fio amor",
+        "Six seven sixsevensixseven jejejejejeejejj",
+        "Amol me das un abrazo virtual :c?",
+        "De hecho esta pagina esta alojada en github, sitio en el cual solo se pueden añadir codigo estatico lo cual signfiica que esta pagina no soporta python ni otros lenguajes 🤓",
+        "Nunca dejes para mañana el aura que puedes farmear hoy, Bardales 2011-2067",
+        "Te contare un secreto de bardale, el no se baña 😲",
+        "Si viste esto dime te amo mi wiwiwiwi",
+        "Siempre vas a ser mi six se mi seven  ",
+        "A mi lado esta el caballerito, es de pocas palabras espero te lleves bien con el :3",
+	"Soy tu esposito en estado virutal jeje estoy atrapadoforever",
+	"Mi amgio de al lado ño abla mucho creo",
+	"Sabias que hubo una epoca donde yo era literalmente depresivo por 2022?",
+	"Sabias que el dia 9 de noviembre de 2026 a la hora de recreo yo si keria chaufa:cJASJS",
+	"Sabias k tu esposito sueña contigo seguido :3?",
+	"Crees q deberia publicar la pagina?",
+	"Me recomiendas añadir un boton para q puedas responder?",
+	"jeje te amo",
+	"kada k abres la pagina me haces vivir y cuando la cierras m muero hasta q la vuelvas a abrir :c jeje",
+	"el dia 5 voy a ver si añado algo q te responda con IA jeje",
+      ]
+    },
+    {
+      img: "https://i.ibb.co/1B3J29M/sddsotrocaba.png",
+      frases: [
+        "...",
+        "...",
+        "...",
+        "...",
+        "...",
+        "...",
+        "...",
+        "...",
+        "...",
+        "..."
+      ]
+    }
+  ],
   mascota: "https://i.ibb.co/WNbpWk9q/fefi.png",
   frases: [
     "Añaseo, soy felix jeje, dile a Bardales que lo amas mucho mucho",
@@ -270,14 +323,16 @@ const CONFIG = {
     "Soy Felix y estos son mis bosques",
     "Bardales dice que el 3 de diciembre pondra algo mas (No le creas, solamente añadiendo esto ya se cansó :c)",
     "De hecho esta pagina web esta hecha 90% a mano, la parte interna la hizo bardales mediante javascript y la parte externa la deocracion ya niamciones busco una plantilla aunque ni eso porque le falló",
-    "Tu esposito tuvo que buscar un madafakin tutorial para poder poner el contador"
+    "Tu esposito tuvo que buscar un madafakin tutorial para poder poner el contador",
+    "Añaseoo yia etamos 3 de diciembre, bardales me dijo que nunca te va a abandonar y que te ama mucho, te recomiendo k le des muchos besitos a tu esposito",
+
   ],
   desde: "2025-09-28T02:00:00-05:00",
   modoPrueba: false,
 dias: [
   { titulo: "Nuestros inicios ", texto: "Mi amor, cuando te conoci yo era un lobo solitario auuu pero viniste a mi vida y la mejoraste demasiado mailov, nunca olvidare el dia en el que nos conocimos porque ahi conoci al amor de mi vida, a mi mujer, a la madre de mis hijos :3, sabes espero quedarme contigo hasta el final porque dese que te conoci senti algo muy bonito que nos conectaba a los dos, aun recuerdo cuando nos estabamos conociendo y yo me sentia muy feliz porque sabia qeu estaba conociando a una persona maravillosa como mi noviecita hermosa, nunca dudes de mi amor porque desde el momento en el que te conoci te ame, y nunca deje ni dejare de hacerlo mi princesita", foto: "https://i.ibb.co/S7d6XmpL/Dise-o-sin-t-tulo.png" },
   { titulo: "El amor que siento hacia tí", texto: "Sabias algo? El amor que siento hacia ti es infinito porque cada dia te amo mas y mas, sabes eres la unica persona a la que le hablo tanto, lit nos hablamos diario mi amor, y la verdad yo soy tan feliz a tu lado mi amor :3, sabes nunca dudes de mmi amor hacia ti ya que mi manera de demosstrarlo es abarzandote y estar cerca de it, y yo soy tu chicle cariño :3. Ademas no puedo esperar mas a ya casarnos y verte con tu vestidito ASIKDJASKDCA, sabes nos conocimos desde 1 de secundaria y ya quiero dedicrle a nuestros nietos eso, y mi amor amo besarte en la frentesita bonita que tienes y amo cuanedo te pones en mik hombrito amo nuestrs abrazos, besos, mimos, amo todo de ti cariño amo todo lo que te incluye, amo ser tu novio y futuro esposo, amo verte riendote como lo hice hoy jeje t hice cosquilllas se t salio la kaka. Nunca dejes de amarme pork si lo haces estaria modo perrito abandonado amandote :c, nunca dejes de ser tu misma si mi amor? porque tal como eres , eres perfecta y no requieres cambiar nada de ti, jeje nos vemos el 3 de diciembre por cierto puse los emojis q dijiste para los dias del calendario JASJS y voy a intentar escribir el texto segun el emoji,  te amo nos vemos el 3 de diciembre muakmuak(t acuerdas q deciamos muak a los besitos jeje esq bueno almenos io tenia wewecha d decir amor m das besito? jeje) te amo muakmuak kieromuaks biebiemiamor biebi no biebie no nono si, asta el 3 de diciembre mailovovovvovovv :3 ", foto: "https://i.ibb.co/3P1LGkP/Uw-U.jpg" },
-  { titulo: "Cada dia me enamoro mas", texto: "placeholder día 3: amensajebnitojeje", foto: "🍇" },
+  { titulo: "Cada dia me enamoro mas", texto: "HOLAAAMOR, ya llleog el 3 tres de diciembre y pues te quiero contar que ultimamente estamos dandonos mas abrazitos y besitos :3, sabes cada dia al ver tu linda carita o tus ojitos me enamoro mucho mucho mas de ti, estoy demasiado enamorado de ti kieres ser mi esposita? jeje, anoche m gusto mucho la llamada k isimos amor :3, ya queda poco para las vacaciones :c no nos vamos a ver en mucho tiempo amor :c pero aun asi te seguire amando por siempre ya que estoy demasiado enamorado de ti mi niña siempr vas a ser la niña de mi corazon ,nadie mas nunca ocupara ni el 1% de mi corazon, mi coraozn es todo tuyo mi amor tienes las llaves jueje, por cierto no pude subir ñam porque me banean mi cuenta, como te decia mi niña eres tan linda que al ver tus ojitos mi corazoncito se derrite y me dan ganas de besarte la frentesita, siempre me gusta abrazarte pork m gusta apretarte como peluchito mi vida, lit somos estos ositos jeje, te amo mucho mi amorchito, espero y te guste este dia, la verdad cariño siento que eres la mejor novia del mundo porque siempre aguantas mis totnerias mis berrinches mis enojos (aunq no tengo seguido pero hay veces q me pogodramatico), me encanta como me tienes paciencia aun sabiendo q soy una criaturita de apenas 15 añitos amor 🥺 la velda quiero mejroar en programacion por ti mi vida, para hacerte mas cosas asi practicare mas jeje, t voy a aser otra cosa, te amo muchoi cariño lo zineto si este dia kedo corto mi amor, esk tengo que programarme a mi mismo y otra cosita mas aki jeje te amo mucho  ", foto: "https://i.ibb.co/qLnR9dq0/XDD.png" },
   { titulo: "Placeholder 4", texto: "placeholder día 4: mensajebnitojeje", foto: "🍓" },
   { titulo: "Placeholder 5", texto: "placeholder día 5: mensajebnitojeje", foto: "🍉" },
   { titulo: "Placeholder 6", texto: "placeholder día 6: mensajebnitojeje", foto: "🍍" },
@@ -423,6 +478,51 @@ modal.addEventListener("click", e => { if (e.target === modal) cerrarModal(); })
   });
   img.addEventListener("animationend", e => {
     if (e.animationName === "mascotaSalta") img.classList.remove("salta");
+  });
+})();
+/* --- mascotas extra --- */
+(function () {
+  const cont = document.getElementById("mascotasExtra");
+  (CONFIG.mascotas || []).forEach(m => {
+    if (!m.img || !m.frases || !m.frases.length) return;
+    const col = document.createElement("div");
+    col.className = "mascota-col";
+    const burbuja = document.createElement("div");
+    burbuja.className = "burbuja";
+    let el;
+    if (m.img.startsWith("http")) {
+      el = document.createElement("img");
+      el.src = m.img;
+      el.alt = "";
+    } else {
+      el = document.createElement("div");
+      el.textContent = m.img;
+      el.classList.add("mascota-emoji");
+    }
+    el.classList.add("mascota-img");
+    el.style.animationDelay = "-" + (Math.random() * 3).toFixed(2) + "s";
+    col.appendChild(burbuja);
+    col.appendChild(el);
+    cont.appendChild(col);
+
+    let ultima = -1, timer;
+    el.addEventListener("click", () => {
+      let i;
+      do { i = Math.floor(Math.random() * m.frases.length); }
+      while (i === ultima && m.frases.length > 1);
+      ultima = i;
+      burbuja.textContent = m.frases[i];
+      burbuja.classList.add("visible");
+      el.style.animationDelay = "0s";
+      el.classList.remove("salta");
+      void el.offsetWidth;
+      el.classList.add("salta");
+      clearTimeout(timer);
+      timer = setTimeout(() => burbuja.classList.remove("visible"), 4500);
+    });
+    el.addEventListener("animationend", ev => {
+      if (ev.animationName === "mascotaSalta") el.classList.remove("salta");
+    });
   });
 })();
 /* --- apertura del regalo --- */
