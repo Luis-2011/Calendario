@@ -182,8 +182,8 @@
   80% { transform: rotate(-2deg) translateY(-1px); }
   100% { transform: rotate(0deg) scale(1); }
 }
-.mascotas-extra { display: flex; gap: 14px; justify-content: center; max-width: 360px; margin: 8px auto 10px; }
-.mascota-col { flex: 1; min-width: 0; text-align: center; }
+.mascotas-extra { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; max-width: 360px; margin: 8px auto 10px; }
+.mascota-col { flex: 0 0 calc(50% - 7px); min-width: 0; text-align: center; }
 .mascota-col .burbuja { max-width: 100%; font-size: 15px; min-height: 58px; padding: 10px 12px; }
 .mascota-col .mascota-img { max-width: 100%; max-height: 150px; }
 .mascota-emoji { font-size: 84px; line-height: 1.1; }
@@ -268,7 +268,7 @@ const CONFIG = {
   mascotas: [
     {
       img: "https://i.ibb.co/v6JBRrYj/ileneledifinonfantcuatromil.png",
-frases: [
+      frases: [
         "OLAAA soy tu esposito real, estoy atrapado en esta pagina porfavor no la cierres si la cierro me muero :c",
         "Jeje por si no sabias este tiene mas de 14 dialogos, espero tengas paciencia para verlos todos",
         "Nunca me dejes chi 🥺?",
@@ -284,16 +284,16 @@ frases: [
         "Si viste esto dime te amo mi wiwiwiwi",
         "Siempre vas a ser mi six se mi seven  ",
         "A mi lado esta el caballerito, es de pocas palabras espero te lleves bien con el :3",
-	"Soy tu esposito en estado virutal jeje estoy atrapadoforever",
-	"Mi amgio de al lado ño abla mucho creo",
-	"Sabias que hubo una epoca donde yo era literalmente depresivo por 2022?",
-	"Sabias que el dia 9 de noviembre de 2026 a la hora de recreo yo si keria chaufa:cJASJS",
-	"Sabias k tu esposito sueña contigo seguido :3?",
-	"Crees q deberia publicar la pagina?",
-	"Me recomiendas añadir un boton para q puedas responder?",
-	"jeje te amo",
-	"kada k abres la pagina me haces vivir y cuando la cierras m muero hasta q la vuelvas a abrir :c jeje",
-	"el dia 5 voy a ver si añado algo q te responda con IA jeje",
+        "Soy tu esposito en estado virutal jeje estoy atrapadoforever",
+        "Mi amgio de al lado ño abla mucho creo",
+        "Sabias que hubo una epoca donde yo era literalmente depresivo por 2022?",
+        "Sabias que el dia 9 de noviembre de 2026 a la hora de recreo yo si keria chaufa:cJASJS",
+        "Sabias k tu esposito sueña contigo seguido :3?",
+        "Crees q deberia publicar la pagina?",
+        "Me recomiendas añadir un boton para q puedas responder?",
+        "jeje te amo",
+        "kada k abres la pagina me haces vivir y cuando la cierras m muero hasta q la vuelvas a abrir :c jeje",
+        "el dia 5 voy a ver si añado algo q te responda con IA jeje"
       ]
     },
     {
@@ -310,6 +310,21 @@ frases: [
         "...",
         "..."
       ]
+    },
+    {
+      img: "https://i.postimg.cc/FKRVYyTh/Pochi.png",
+      frases: [
+        "Oli soy pochita jeje, te acuerdas? eras fan mio por 2024",
+        "Sabias k tu esposito me dijo q a el si le gustaba cuando cantaban ustedes?",
+        "Vi que le regalaste un teclao a tu esposito jeje le encanto",
+        "BAFYAA, creo q el caballerito no abla, seguramente ablara mañana ",
+        "Hay como 4 pelsonajes aka, me siento claustrofobike",
+        "El bardales que esta arriba mio huele feito",
+        "Nunca abandones a tu esposito zi?",
+        "Aun m akuerdo cuando tu y tu esposito ",
+        "Tu esposito me conto ke eres la mejor q siempres le das spray, que sera spray?",
+        "Oieee, sabes k es awita? esk tu noviecito me dijo que a el le gustaba, yo ni idea q sera"
+      ]
     }
   ],
   mascota: "https://i.ibb.co/WNbpWk9q/fefi.png",
@@ -324,8 +339,7 @@ frases: [
     "Bardales dice que el 3 de diciembre pondra algo mas (No le creas, solamente añadiendo esto ya se cansó :c)",
     "De hecho esta pagina web esta hecha 90% a mano, la parte interna la hizo bardales mediante javascript y la parte externa la deocracion ya niamciones busco una plantilla aunque ni eso porque le falló",
     "Tu esposito tuvo que buscar un madafakin tutorial para poder poner el contador",
-    "Añaseoo yia etamos 3 de diciembre, bardales me dijo que nunca te va a abandonar y que te ama mucho, te recomiendo k le des muchos besitos a tu esposito",
-
+    "Añaseoo yia etamos 3 de diciembre, bardales me dijo que nunca te va a abandonar y que te ama mucho, te recomiendo k le des muchos besitos a tu esposito"
   ],
   desde: "2025-09-28T02:00:00-05:00",
   modoPrueba: false,
@@ -333,7 +347,7 @@ dias: [
   { titulo: "Nuestros inicios ", texto: "Mi amor, cuando te conoci yo era un lobo solitario auuu pero viniste a mi vida y la mejoraste demasiado mailov, nunca olvidare el dia en el que nos conocimos porque ahi conoci al amor de mi vida, a mi mujer, a la madre de mis hijos :3, sabes espero quedarme contigo hasta el final porque dese que te conoci senti algo muy bonito que nos conectaba a los dos, aun recuerdo cuando nos estabamos conociendo y yo me sentia muy feliz porque sabia qeu estaba conociando a una persona maravillosa como mi noviecita hermosa, nunca dudes de mi amor porque desde el momento en el que te conoci te ame, y nunca deje ni dejare de hacerlo mi princesita", foto: "https://i.ibb.co/S7d6XmpL/Dise-o-sin-t-tulo.png" },
   { titulo: "El amor que siento hacia tí", texto: "Sabias algo? El amor que siento hacia ti es infinito porque cada dia te amo mas y mas, sabes eres la unica persona a la que le hablo tanto, lit nos hablamos diario mi amor, y la verdad yo soy tan feliz a tu lado mi amor :3, sabes nunca dudes de mmi amor hacia ti ya que mi manera de demosstrarlo es abarzandote y estar cerca de it, y yo soy tu chicle cariño :3. Ademas no puedo esperar mas a ya casarnos y verte con tu vestidito ASIKDJASKDCA, sabes nos conocimos desde 1 de secundaria y ya quiero dedicrle a nuestros nietos eso, y mi amor amo besarte en la frentesita bonita que tienes y amo cuanedo te pones en mik hombrito amo nuestrs abrazos, besos, mimos, amo todo de ti cariño amo todo lo que te incluye, amo ser tu novio y futuro esposo, amo verte riendote como lo hice hoy jeje t hice cosquilllas se t salio la kaka. Nunca dejes de amarme pork si lo haces estaria modo perrito abandonado amandote :c, nunca dejes de ser tu misma si mi amor? porque tal como eres , eres perfecta y no requieres cambiar nada de ti, jeje nos vemos el 3 de diciembre por cierto puse los emojis q dijiste para los dias del calendario JASJS y voy a intentar escribir el texto segun el emoji,  te amo nos vemos el 3 de diciembre muakmuak(t acuerdas q deciamos muak a los besitos jeje esq bueno almenos io tenia wewecha d decir amor m das besito? jeje) te amo muakmuak kieromuaks biebiemiamor biebi no biebie no nono si, asta el 3 de diciembre mailovovovvovovv :3 ", foto: "https://i.ibb.co/3P1LGkP/Uw-U.jpg" },
   { titulo: "Cada dia me enamoro mas", texto: "HOLAAAMOR, ya llleog el 3 tres de diciembre y pues te quiero contar que ultimamente estamos dandonos mas abrazitos y besitos :3, sabes cada dia al ver tu linda carita o tus ojitos me enamoro mucho mucho mas de ti, estoy demasiado enamorado de ti kieres ser mi esposita? jeje, anoche m gusto mucho la llamada k isimos amor :3, ya queda poco para las vacaciones :c no nos vamos a ver en mucho tiempo amor :c pero aun asi te seguire amando por siempre ya que estoy demasiado enamorado de ti mi niña siempr vas a ser la niña de mi corazon ,nadie mas nunca ocupara ni el 1% de mi corazon, mi coraozn es todo tuyo mi amor tienes las llaves jueje, por cierto no pude subir ñam porque me banean mi cuenta, como te decia mi niña eres tan linda que al ver tus ojitos mi corazoncito se derrite y me dan ganas de besarte la frentesita, siempre me gusta abrazarte pork m gusta apretarte como peluchito mi vida, lit somos estos ositos jeje, te amo mucho mi amorchito, espero y te guste este dia, la verdad cariño siento que eres la mejor novia del mundo porque siempre aguantas mis totnerias mis berrinches mis enojos (aunq no tengo seguido pero hay veces q me pogodramatico), me encanta como me tienes paciencia aun sabiendo q soy una criaturita de apenas 15 añitos amor 🥺 la velda quiero mejroar en programacion por ti mi vida, para hacerte mas cosas asi practicare mas jeje, t voy a aser otra cosa, te amo muchoi cariño lo zineto si este dia kedo corto mi amor, esk tengo que programarme a mi mismo y otra cosita mas aki jeje te amo mucho  ", foto: "https://i.ibb.co/qLnR9dq0/XDD.png" },
-  { titulo: "Placeholder 4", texto: "placeholder día 4: mensajebnitojeje", foto: "🍓" },
+  { titulo: "Gracias por ser la mejor novia del mundo", texto: "HOLA CARIÑOOO, soy tu esposito escribiendote esto, la verdad me encanta lo que me acabas de regalar jeje el teclado esta  buenisimo miamor, con este teclado escrio rapidisisiiismo, jeje te amo mucho mi amor es el mejor teclado que he tenido, gracias por ser la mejor novia del mundo aveces siento q no me merezco que me regales tnatas cosas porque a a veces no soy un buen novio cariño, tipo hay veces que te hago enojar y eso :c, eres la mejor novia del mundo gracias por aguantarme tanto tiempo nunca dejes de ser tu misma mi amor, sabes nuunca nadie me habia hecho sentir tan feliz como tu lo haces mi amorcito, amo tus besitos amo tus abrazitos simplemente amo estar cerca de ti, por cierto te escribo esto el 3 de diciembre, pero cuando lo vyas a ver sera el 4 de diciembnre, justo el dia en el que ya no podremos vernos :c porfi hay que ver la forma para vernos amor te voy a extrañar  mucho cariño, ya quiero que mi suegrita m diga yernito jeje, te amo mucho mi niña hermosa de mi corazon a veces  me siento triste porque siento que algunas veces no soy un buen novio para ti, siento que no siempre te logro dar muchas cosas pero se que tu me soportas y que me amas aun con mis defectos ,pero voy a mejorar por ti cariño, ya que te amo con toda mi vida con todo mi corazoncito de polito, nunca dejes de amarme porque yo te amo demasiado y te escribo esto super temprano porque si no me matna ya que hoy tengo que estudiar arto arto de mate, por cierto amor talvexz te vaya a dar algo jejeej, te amo mucho amor te amo ya te dije que te amoP te amo te amo teamo, esta hermosisima la cajita que me diste y kasi mk pongo a iorar amor :c, BAFYAA SE  ME REUNIERON TODITOS ASKDSADCOK, y estoy emocionado porq mañana van a ver cartas :3333, jejeej eres la mejor gracias por aguantarme tanto  tiempo cariño te amo mucho el otro año m igata va a parir gatitos kieres uno? 💜 JAJSJ, te amo mucho cariño ahorita voy a añadir otra cosa aki, te amo mucho y eres la mejor novia del mundo la mas bonita :333 gracias por consentirme tanto amor te asmo besitos besitosmuamua", foto: "🍓" },
   { titulo: "Placeholder 5", texto: "placeholder día 5: mensajebnitojeje", foto: "🍉" },
   { titulo: "Placeholder 6", texto: "placeholder día 6: mensajebnitojeje", foto: "🍍" },
   { titulo: "Placeholder 7", texto: "placeholder día 7: mensajebnitojeje", foto: "🥝" },
