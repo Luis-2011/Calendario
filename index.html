@@ -187,6 +187,34 @@
 .mascota-col .burbuja { max-width: 100%; font-size: 15px; min-height: 58px; padding: 10px 12px; }
 .mascota-col .mascota-img { max-width: 100%; max-height: 150px; }
 .mascota-emoji { font-size: 84px; line-height: 1.1; }
+
+.snake-zona { text-align: center; margin: 18px auto 6px; }
+.btn-snake { background: linear-gradient(160deg,#8a1a3a,#4a0b1c); color: var(--dorado-suave); border: 1.5px solid var(--dorado); border-radius: 999px; padding: 12px 24px; font-family: 'Cormorant Garamond', serif; font-size: 19px; font-weight: 600; cursor: pointer; box-shadow: 0 3px 0 rgba(217,171,69,.85), 0 8px 16px rgba(0,0,0,.45); }
+.snake-pantalla { position: fixed; inset: 0; z-index: 25; display: none; overflow-y: auto; background: rgba(20,4,10,.95); padding: calc(env(safe-area-inset-top,0px) + 14px) 14px calc(env(safe-area-inset-bottom,0px) + 14px); }
+.snake-pantalla.visible { display: block; }
+.snake-caja { position: relative; max-width: 420px; margin: 0 auto; text-align: center; padding-top: 6px; }
+.snake-cerrar { position: absolute; top: 0; right: 0; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--dorado); background: rgba(0,0,0,.3); color: var(--dorado-suave); font-size: 16px; cursor: pointer; z-index: 3; }
+.snake-titulo { font-family: 'Mountains of Christmas', cursive; font-size: 34px; color: var(--rojo-titulo); margin: 4px 0 14px; }
+.snake-lista { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+.snake-op { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 14px; border: 1.5px solid rgba(217,171,69,.35); background: rgba(255,255,255,.05); color: var(--crema); font-family: 'Cormorant Garamond', serif; font-size: 19px; font-weight: 600; cursor: pointer; text-align: left; }
+.snake-op.sel { border-color: var(--dorado); background: rgba(217,171,69,.18); box-shadow: 0 0 14px rgba(217,171,69,.35); }
+.snake-av { width: 46px; height: 46px; flex: none; border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 26px; background: rgba(0,0,0,.25); }
+.snake-av img { width: 100%; height: 100%; object-fit: cover; }
+.snake-btn { background: linear-gradient(160deg,var(--rojo-titulo),#7a1226); color: #fff; border: none; border-radius: 999px; padding: 12px 30px; font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600; cursor: pointer; margin: 6px 4px 0; }
+.snake-barra { display: flex; justify-content: space-between; align-items: center; padding: 0 44px 8px 4px; font-size: 18px; font-weight: 600; color: var(--dorado-suave); }
+.snake-lienzo-wrap { position: relative; display: inline-block; border-radius: 14px; overflow: hidden; border: 1.5px solid var(--dorado); box-shadow: 0 8px 24px rgba(0,0,0,.5); }
+#snakeCanvas { display: block; touch-action: none; }
+.snake-aviso { position: absolute; top: 8px; left: 0; right: 0; text-align: center; color: var(--dorado-suave); font-weight: 700; font-size: 18px; opacity: 0; transition: opacity .2s; pointer-events: none; text-shadow: 0 2px 6px #000; }
+.snake-aviso.visible { opacity: 1; }
+.snake-fin { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; background: rgba(20,4,10,.85); color: var(--crema); font-size: 20px; }
+.snake-fin.visible { display: flex; }
+.snake-fin b { font-family: 'Mountains of Christmas', cursive; font-size: 38px; color: var(--rojo-titulo); }
+.snake-pad { display: grid; grid-template-columns: repeat(3, 64px); grid-template-rows: repeat(2, 56px); gap: 8px; justify-content: center; margin-top: 14px; }
+.snake-pad button { border-radius: 14px; border: 1.5px solid var(--dorado); background: rgba(255,255,255,.07); color: var(--dorado-suave); font-size: 22px; cursor: pointer; touch-action: manipulation; }
+.snake-pad [data-d="u"] { grid-column: 2; grid-row: 1; }
+.snake-pad [data-d="l"] { grid-column: 1; grid-row: 2; }
+.snake-pad [data-d="d"] { grid-column: 2; grid-row: 2; }
+.snake-pad [data-d="r"] { grid-column: 3; grid-row: 2; }
 </style>
 </head>
 <body>
@@ -238,7 +266,37 @@
     <img id="mascotaImg" class="mascota-img" alt="">
   </div>
   <div id="mascotasExtra" class="mascotas-extra"></div>
+  <div class="snake-zona"><button id="btnSnake" class="btn-snake">Dale click jeje🐈‍⬛</button></div>
   <footer>Feliz navidad mi preciosita :33</footer>
+</div>
+
+<div id="snakePantalla" class="snake-pantalla">
+  <div class="snake-caja">
+    <button id="snakeCerrar" class="snake-cerrar" aria-label="Cerrar">✕</button>
+    <div id="snakeElegir">
+      <div class="snake-titulo">Elige tu idol jeje</div>
+      <div id="snakeLista" class="snake-lista"></div>
+      <button id="snakeEmpezar" class="snake-btn">Jugar</button>
+    </div>
+    <div id="snakeJuego" style="display:none">
+      <div class="snake-barra"><span id="snakeQuien"></span><span id="snakePuntos"></span></div>
+      <div class="snake-lienzo-wrap">
+        <canvas id="snakeCanvas"></canvas>
+        <div id="snakeAviso" class="snake-aviso"></div>
+        <div id="snakeFin" class="snake-fin">
+          <b>Amor perdiste :C</b>
+          <div id="snakeFinTxt"></div>
+          <div>
+            <button id="snakeOtra" class="snake-btn">Otra vez</button>
+            <button id="snakeCambiar" class="snake-btn">Cambiar</button>
+          </div>
+        </div>
+      </div>
+      <div class="snake-pad">
+        <button data-d="u">▲</button><button data-d="l">◀</button><button data-d="d">▼</button><button data-d="r">▶</button>
+      </div>
+    </div>
+  </div>
 </div>
 
 <div class="modal" id="modal">
@@ -265,6 +323,17 @@ const CONFIG = {
   para: "Para: el amor de mi vida (ozea Ashley Juliana Vargas Vega)",
   intro: "Mi amor, talvez io no tenga plata para conseguirte un calendario de adviento real, pero puedo hacerte uno con lo que puedo hacer :3, abre uno cada dia",
   año: 2026,
+  snakeParedesMatan: false,
+  skz: [
+    { nombre: "Felix", img: "🐥" },
+    { nombre: "Bang Chan", img: "🐺" },
+    { nombre: "Lee Know", img: "🐰" },
+    { nombre: "Changbin", img: "🐷" },
+    { nombre: "Hyunjin", img: "🦙" },
+    { nombre: "Han", img: "🐿️" },
+    { nombre: "Seungmin", img: "🐶" },
+    { nombre: "I.N", img: "🦊" }
+  ],
   mascotas: [
     {
       img: "https://i.ibb.co/v6JBRrYj/ileneledifinonfantcuatromil.png",
@@ -365,7 +434,7 @@ dias: [
   { titulo: "Gracias por ser la mejor novia del mundo", texto: "HOLA CARIÑOOO, soy tu esposito escribiendote esto, la verdad me encanta lo que me acabas de regalar jeje el teclado esta  buenisimo miamor, con este teclado escrio rapidisisiiismo, jeje te amo mucho mi amor es el mejor teclado que he tenido, gracias por ser la mejor novia del mundo aveces siento q no me merezco que me regales tnatas cosas porque a a veces no soy un buen novio cariño, tipo hay veces que te hago enojar y eso :c, eres la mejor novia del mundo gracias por aguantarme tanto tiempo nunca dejes de ser tu misma mi amor, sabes nuunca nadie me habia hecho sentir tan feliz como tu lo haces mi amorcito, amo tus besitos amo tus abrazitos simplemente amo estar cerca de ti, por cierto te escribo esto el 3 de diciembre, pero cuando lo vyas a ver sera el 4 de diciembnre, justo el dia en el que ya no podremos vernos :c porfi hay que ver la forma para vernos amor te voy a extrañar  mucho cariño, ya quiero que mi suegrita m diga yernito jeje, te amo mucho mi niña hermosa de mi corazon a veces  me siento triste porque siento que algunas veces no soy un buen novio para ti, siento que no siempre te logro dar muchas cosas pero se que tu me soportas y que me amas aun con mis defectos ,pero voy a mejorar por ti cariño, ya que te amo con toda mi vida con todo mi corazoncito de polito, nunca dejes de amarme porque yo te amo demasiado y te escribo esto super temprano porque si no me matna ya que hoy tengo que estudiar arto arto de mate, por cierto amor talvexz te vaya a dar algo jejeej, te amo mucho amor te amo ya te dije que te amoP te amo te amo teamo, esta hermosisima la cajita que me diste y kasi mk pongo a iorar amor :c, BAFYAA SE  ME REUNIERON TODITOS ASKDSADCOK, y estoy emocionado porq mañana van a ver cartas :3333, jejeej eres la mejor gracias por aguantarme tanto  tiempo cariño te amo mucho el otro año m igata va a parir gatitos kieres uno? 💜 JAJSJ, te amo mucho cariño ahorita voy a añadir otra cosa aki, te amo mucho y eres la mejor novia del mundo la mas bonita :333 gracias por consentirme tanto amor te asmo besitos besitosmuamua", foto: "https://i.postimg.cc/9fFxH4KJ/chiquibanana.jpg" },
   { titulo: "De aqui nos vemos en marzo", texto: "WUAAA de aqui no nos vamos a ver, talvez tu no me vas a extrañar pero yo si te extrañare demasiado mi amor, extrañare besarte abrazrte y sentir tu cabezita en mi hombrtio :ccc, sabes aun me acuerdo a inicios de este año cuando ni nos abrazabamos ni nos poniamos cariñosos por marzo ya que segu estaba la mia y la kahori o algo asi creo q por eso no haciamos cosas cursi, y ahorita ia nos abrazamos jejeje, amor ooi me enoje kontigo pero shhh esk keria besitos y abrazitos :ccc, aunk ya se me paso un poco me gvolvi emo por unas horitas, pero depsues se me paso, mi amor te vgoy a extrañar mucho voy a estar super solito en mis vacaciones, porfi no me abandones en las vacaciones si :c? esk voy a estar muyy solito sin ti :c te amo mucho mi niña hermosa sabes eres la mejor del universo nunca dejes de de amarme si mi amor?  quiero ver si te muedo regalar algo pero no vas a querer q vaya a tu casa y por cierto perdon por hacer tan feos tulipanes amor :c y tmb perdon por eso de las sombras no t gusto kreo estuvo feito, peldon por ser mal nmovio pero te amo mucho cariño jeje espero vovler a verte pronto cariño, te amo aunque estemos en vacacioines mi amor por ti nunca se terminara ya que en unos meses nos volveremos a vger y almenos io si t voy ae extrañar :3, espero si estar en este colegio el proximo apño mi vida lo mas probable esq si pero ni idea amorcito, te amo muchititititio mi amorciwiwiwiiwiiwjejejeje, eres la mejor novia del mundo te amo mucho aun me acuerdo cuando cantabamos y m gustaba mucho tu vox, aun me acuerdo cuando me escribiste por lo de la cancion de ingles en primero de secundaria :3 este quedo corto porque aun sigo emo mi vida, :cc esq queria abrazitos te amo mucho muakmuak noz v vemos el six de diciembre jejeje", foto: "https://i.ibb.co/gMyM1dMd/Luis.jpg" },
   { titulo: "Te extraño", texto: "BUENOS DIAS MI NIÑAA, la verdad ya ha pasado unos dias desde que salimos de vacaciones y te queria decir lo mucho que te extraño, sabes ya quiero que sea marzo para volver a verte y abrazarte, extraño darte besitos y abrazos, la verdad mi niña te amo demasiado y estos dias sin ti me estan chocando, porque se que el proximo lunes no te voy a ver :C, extrañare cuando te enojabas y te abrazaba, extrañare darte besitos y tu carita :c, amo ser tu niño y te lo repetire mil veces pero gracias por el teklao se siente demasiado riko aaa es komo tokar spray JAJSNO, mi niña hoy me enferme bienj bien feo creo que me dio dengue, si me muero t amo y te heredare mis mansioens ( de minecraft)  ño puedo escribir mucho porque si me quedo tiempo en mi computadora mis papas me van a matar bafytaiaoksdjc, te amo mucho mi niña de mi coarzon la verdad espero pronto verte y darnos besitos porque te voy extrañar, de hecho t sigo extrañando, nunca dejes de ser tu misma mi amor eres la mejor novia del mundo y por cierto hoy voy a votar con mi mami jeje, talvez no te responda por la tarde, te amo nunca nadie me hizo sentir asi de amado como tu me hace sentir :3 te amo demasiadodooooodood jejejejejejeiwapkcfhnsdaiajskockwpvlkdkd", foto: "https://i.ibb.co/zHPFHfy0/wawa.jpg" },
-  { titulo: "Placeholder 7", texto: "placeholder día 7: mensajebnitojeje", foto: "🥝" },
+  { titulo: "Soi tu wiwiwwi", texto: "Hola cariño jeje hoi dia m fui a votar con mi ma y la verdad te extrañe mucho cariño :c, estuve en la csa de mis abuelos y no paraba de pensar en ti mi vida sabes me di cuenta que eres todo lo que tengo ya que sin ti estoy solito :c, tmb en la tarde me dormi feaso JASJSJ y me desperte enojadisimo pork me despertaron sadafck, amor te amo demasiado jeje zoi tu wiwiwiwi por siempre porke te amo demasiado y se que tu tmb me amas cariño :3, seamos espositos por siempre si cariño? esk te amo mucho y no quiero dejarte nunca mi vida jeje :3 siempre estare para ti  no importa si tenemos problemas de vez en cuando ,yo te amare por siempre porque eres la mejor esposita del mundo, amo todo de ti mi vida hermosa de mi corazon te extraño demasiado, estuve toda la tarde aburrido mi amor :c, sabes ia quiero que sea marzo para volver a vernos cariño, peldon si esto queda corto pero quiero añadir algo aki jejejeje ya vas a ver :3 ", foto: "https://i.ibb.co/R47gNNYC/iwawaw.jpg" },
   { titulo: "Placeholder 8", texto: "placeholder día 8: mensajebnitojeje", foto: "🍒" },
   { titulo: "Placeholder 9", texto: "placeholder día 9: mensajebnitojeje", foto: "🍑" },
   { titulo: "Placeholder 10", texto: "placeholder día 10: mensajebnitojeje", foto: "🥭" },
@@ -555,6 +624,159 @@ modal.addEventListener("click", e => { if (e.target === modal) cerrarModal(); })
     el.addEventListener("animationend", ev => {
       if (ev.animationName === "mascotaSalta") el.classList.remove("salta");
     });
+  });
+})();
+
+/* --- snake --- */
+(function () {
+  const COLS = 15, ROWS = 17, M = CONFIG.skz;
+  const $ = id => document.getElementById(id);
+  const pantalla = $("snakePantalla"), lista = $("snakeLista"), cv = $("snakeCanvas"), ctx = cv.getContext("2d");
+  const esFoto = s => /^https?:|\.(png|jpe?g|webp|gif|svg)$/i.test(s);
+  const fotos = {};
+  M.forEach(m => { if (esFoto(m.img)) { const im = new Image(); im.src = m.img; fotos[m.nombre] = im; } });
+  let elegido = 0, cell = 24, snake, dir, cola, manzana, puntos = 0, record = 0, timer, vivo = false, vel = 165, tAv;
+  try { record = parseInt(localStorage.getItem("snakeRecord"), 10) || 0; } catch (e) {}
+
+  M.forEach((m, i) => {
+    const b = document.createElement("button");
+    b.className = "snake-op" + (i === 0 ? " sel" : "");
+    const av = document.createElement("span");
+    av.className = "snake-av";
+    if (esFoto(m.img)) { const im = document.createElement("img"); im.src = m.img; im.alt = ""; av.appendChild(im); }
+    else av.textContent = m.img;
+    const nom = document.createElement("span");
+    nom.textContent = m.nombre;
+    b.appendChild(av); b.appendChild(nom);
+    b.addEventListener("click", () => { elegido = i; [...lista.children].forEach((x, k) => x.classList.toggle("sel", k === i)); });
+    lista.appendChild(b);
+  });
+
+  function ficha(m, cx, cy, size) {
+    const im = fotos[m.nombre], r = size / 2;
+    if (im) {
+      ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.clip();
+      if (im.complete && im.naturalWidth) ctx.drawImage(im, cx - r, cy - r, size, size);
+      else { ctx.fillStyle = "#5a1226"; ctx.fillRect(cx - r, cy - r, size, size); }
+      ctx.restore();
+      ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.lineWidth = 2; ctx.strokeStyle = "#f0d28a"; ctx.stroke();
+    } else {
+      const t = m.img.replace(/\uFE0F/g, ""), k = [...t].length > 1 ? 0.55 : 0.85;
+      ctx.font = Math.floor(size * k) + "px 'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif";
+      ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillStyle = "#fff";
+      ctx.fillText(t, cx, cy + size * 0.04);
+    }
+  }
+
+  function pintar() {
+    ctx.fillStyle = "#1a0610"; ctx.fillRect(0, 0, cv.width, cv.height);
+    ctx.fillStyle = "rgba(255,255,255,0.035)";
+    for (let x = 0; x < COLS; x++) for (let y = 0; y < ROWS; y++) if ((x + y) % 2) ctx.fillRect(x * cell, y * cell, cell, cell);
+    const c = p => [p.x * cell + cell / 2, p.y * cell + cell / 2];
+    const [ax, ay] = c(manzana);
+    ctx.beginPath(); ctx.arc(ax, ay, cell * 0.6, 0, 7); ctx.fillStyle = "rgba(240,210,138,0.22)"; ctx.fill();
+    ficha(manzana.m, ax, ay, cell * 0.9);
+    for (let i = snake.length - 1; i > 0; i--) {
+      const [x, y] = c(snake[i]);
+      ctx.beginPath(); ctx.arc(x, y, cell * (0.28 + 0.14 * (1 - i / snake.length)), 0, 7);
+      ctx.fillStyle = i % 2 ? "#d9ab45" : "#cf3552"; ctx.fill();
+    }
+    const [hx, hy] = c(snake[0]);
+    ficha(M[elegido], hx, hy, cell * 1.15);
+  }
+
+  function marcador() { $("snakePuntos").textContent = "Puntos " + puntos + " · Récord " + record; }
+  function aviso(t) {
+    const a = $("snakeAviso"); a.textContent = t; a.classList.add("visible");
+    clearTimeout(tAv); tAv = setTimeout(() => a.classList.remove("visible"), 900);
+  }
+
+  function nueva() {
+    const otros = M.filter((_, i) => i !== elegido);
+    let m;
+    do { m = otros[Math.floor(Math.random() * otros.length)]; } while (manzana && otros.length > 1 && m === manzana.m);
+    let x, y;
+    do { x = Math.floor(Math.random() * COLS); y = Math.floor(Math.random() * ROWS); } while (snake.some(s => s.x === x && s.y === y));
+    manzana = { x, y, m };
+  }
+
+  function fin() {
+    vivo = false; clearTimeout(timer);
+    const nuevo = puntos > record;
+    if (nuevo) { record = puntos; try { localStorage.setItem("snakeRecord", record); } catch (e) {} }
+    marcador();
+    $("snakeFinTxt").textContent = "Puntos: " + puntos + (nuevo ? " Mui bien record" : "");
+    $("snakeFin").classList.add("visible");
+  }
+
+  function tick() {
+    if (cola.length) dir = cola.shift();
+    let x = snake[0].x + dir.x, y = snake[0].y + dir.y;
+    if (CONFIG.snakeParedesMatan) { if (x < 0 || y < 0 || x >= COLS || y >= ROWS) return fin(); }
+    else { x = (x + COLS) % COLS; y = (y + ROWS) % ROWS; }
+    const come = x === manzana.x && y === manzana.y;
+    const cuerpo = come ? snake : snake.slice(0, -1);
+    if (cuerpo.some(s => s.x === x && s.y === y)) return fin();
+    snake.unshift({ x, y });
+    if (come) { puntos++; vel = Math.max(90, 165 - puntos * 3); aviso("+1 " + manzana.m.nombre); nueva(); }
+    else snake.pop();
+    marcador(); pintar();
+  }
+
+  function bucle() { if (!vivo) return; tick(); if (vivo) timer = setTimeout(bucle, vel); }
+
+  function iniciar() {
+    clearTimeout(timer);
+    const w = Math.min(380, window.innerWidth - 28);
+    cell = Math.max(16, Math.floor(Math.min(w / COLS, (window.innerHeight - 270) / ROWS)));
+    const W = cell * COLS, H = cell * ROWS, dpr = window.devicePixelRatio || 1;
+    cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px"; cv.style.height = H + "px";
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    snake = [{ x: 7, y: 8 }, { x: 6, y: 8 }, { x: 5, y: 8 }];
+    dir = { x: 1, y: 0 }; cola = []; manzana = null; puntos = 0; vel = 165; vivo = true;
+    $("snakeFin").classList.remove("visible");
+    $("snakeQuien").textContent = M[elegido].nombre;
+    nueva(); marcador(); pintar();
+    timer = setTimeout(bucle, vel);
+  }
+
+  function ir(dx, dy) {
+    if (!vivo) return;
+    const u = cola.length ? cola[cola.length - 1] : dir;
+    if ((u.x === dx && u.y === dy) || (u.x === -dx && u.y === -dy)) return;
+    if (cola.length < 2) cola.push({ x: dx, y: dy });
+  }
+
+  const mapa = { u: [0, -1], d: [0, 1], l: [-1, 0], r: [1, 0] };
+  document.querySelectorAll(".snake-pad button").forEach(b =>
+    b.addEventListener("pointerdown", e => { e.preventDefault(); ir(mapa[b.dataset.d][0], mapa[b.dataset.d][1]); }));
+  document.addEventListener("keydown", e => {
+    if (!pantalla.classList.contains("visible")) return;
+    const k = { ArrowUp: "u", ArrowDown: "d", ArrowLeft: "l", ArrowRight: "r", w: "u", s: "d", a: "l", d: "r" }[e.key];
+    if (k) { e.preventDefault(); ir(mapa[k][0], mapa[k][1]); }
+  });
+  let t0 = null;
+  const wrap = document.querySelector(".snake-lienzo-wrap");
+  wrap.addEventListener("touchstart", e => { t0 = e.touches[0]; }, { passive: true });
+  wrap.addEventListener("touchmove", e => {
+    if (!t0) return;
+    const t = e.touches[0], dx = t.clientX - t0.clientX, dy = t.clientY - t0.clientY;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 22) return;
+    if (Math.abs(dx) > Math.abs(dy)) ir(dx > 0 ? 1 : -1, 0); else ir(0, dy > 0 ? 1 : -1);
+    t0 = t;
+  }, { passive: true });
+
+  function cerrar() { vivo = false; clearTimeout(timer); pantalla.classList.remove("visible"); document.body.classList.remove("bloqueado"); }
+  $("btnSnake").addEventListener("click", () => {
+    $("snakeElegir").style.display = "block"; $("snakeJuego").style.display = "none";
+    pantalla.classList.add("visible"); document.body.classList.add("bloqueado");
+  });
+  $("snakeCerrar").addEventListener("click", cerrar);
+  $("snakeEmpezar").addEventListener("click", () => { $("snakeElegir").style.display = "none"; $("snakeJuego").style.display = "block"; iniciar(); });
+  $("snakeOtra").addEventListener("click", iniciar);
+  $("snakeCambiar").addEventListener("click", () => {
+    vivo = false; clearTimeout(timer);
+    $("snakeJuego").style.display = "none"; $("snakeElegir").style.display = "block";
   });
 })();
 
