@@ -228,6 +228,17 @@
 .quiz-puntaje { font-family: 'Playfair Display', Georgia, serif; font-size: 46px; color: var(--dorado-suave); margin: 6px 0; }
 .quiz-msg { font-size: 19px; line-height: 1.5; margin: 0 0 14px; }
 .quiz-btn { background: linear-gradient(160deg,var(--rojo-titulo),#7a1226); color: #fff; border: none; border-radius: 999px; padding: 11px 28px; font-family: 'Cormorant Garamond', serif; font-size: 19px; font-weight: 600; cursor: pointer; }
+.btn-sonido { position: fixed; right: 14px; bottom: calc(env(safe-area-inset-bottom, 0px) + 14px); z-index: 40; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--dorado); background: rgba(42,9,20,0.85); color: var(--dorado-suave); font-size: 20px; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,0.45); }
+.toast { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 76px); transform: translate(-50%, 10px); z-index: 45; max-width: min(320px, calc(100vw - 32px)); padding: 11px 16px; border-radius: 14px; background: var(--cristal); color: var(--tinta); font-size: 17px; font-weight: 600; text-align: center; opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; box-shadow: 0 10px 26px rgba(0,0,0,.45); }
+.toast.visible { opacity: 1; transform: translate(-50%, 0); }
+.confeti { position: fixed; top: -30px; z-index: 50; pointer-events: none; animation: confeti linear forwards; }
+@keyframes confeti { to { transform: translateY(110vh) rotate(360deg); } }
+.puerta.hoy { animation: brilloHoy 1.8s ease-in-out infinite; }
+.puerta.hoy::after { content: "HOY"; position: absolute; top: 4px; left: 0; right: 0; font-size: 9px; letter-spacing: 2px; color: var(--dorado-suave); z-index: 1; font-family: Georgia, serif; }
+@keyframes brilloHoy { 0%,100% { box-shadow: 0 3px 0 rgba(217,171,69,0.85), 0 0 8px rgba(240,210,138,0.4); } 50% { box-shadow: 0 3px 0 rgba(217,171,69,0.85), 0 0 22px rgba(240,210,138,0.95); } }
+.puerta.tiembla { animation: tiembla 0.4s; }
+@keyframes tiembla { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); } }
+.saludo { font-size: 20px; font-style: italic; color: var(--dorado-suave); margin: 0 0 6px; }
 </style>
 </head>
 <body>
@@ -269,6 +280,7 @@
     <div class="kicker">Tu calendario de</div>
     <h1 id="titulo"></h1>
     <div class="divisor">❄</div>
+    <div class="saludo" id="saludo"></div>
     <div class="para" id="para"></div>
     <p class="intro" id="intro"></p>
   </header>
@@ -313,6 +325,9 @@
   </div>
 </div>
 
+<button id="btnSonido" class="btn-sonido" aria-label="Sonido">🔊</button>
+<div id="toast" class="toast"></div>
+
 <div class="modal" id="modal">
   <div class="tarjeta-wrap">
     <div class="insignia" id="mIcono"></div>
@@ -337,6 +352,11 @@ const CONFIG = {
   para: "Para: el amor de mi vida (ozea Ashley Juliana Vargas Vega)",
   intro: "Mi amor, talvez io no tenga plata para conseguirte un calendario de adviento real, pero puedo hacerte uno con lo que puedo hacer :3, abre uno cada dia",
   año: 2026,
+  saludos: {
+    manana: "Buenos días mi niña",
+    tarde: "Buenas tardes amorchiwi",
+    noche: "Buenas noches mi vida, ya anda a dormir jeje"
+  },
   quiz: [
     { p: "Cuando nos conocimos?", op: ["En primaria", "En 1.º de secundaria", "En vacaciones"], ok: 1 },
     { p: "Cuando nos hicimos novios?", op: ["28 de septiembre de 2025 2:00 AM", "28 de septiembre 2025 1:50AM", "28 de septiembre 2025 2:00PM"], ok: 0 },
@@ -443,6 +463,12 @@ const CONFIG = {
     }
   ],
   mascota: "https://i.ibb.co/WNbpWk9q/fefi.png",
+  frasesEspontaneas: [
+    "Olaaa buenas noches ",
+    "Tocame jeje",
+    "Six seven",
+    "Ola me abrí de la nada"
+  ],
   frases: [
     "Añaseo, soy felix jeje, dile a Bardales que lo amas mucho mucho",
     "Oiee, tu esposito me dijo que te ama mucho",
@@ -457,7 +483,7 @@ const CONFIG = {
     "Añaseoo yia etamos 3 de diciembre, bardales me dijo que nunca te va a abandonar y que te ama mucho, te recomiendo k le des muchos besitos a tu esposito"
   ],
   desde: "2025-09-28T02:00:00-05:00",
-  modoPrueba: false,
+  modoPrueba: true,
   dias: [
     { titulo: "Nuestros inicios ", texto: "Mi amor, cuando te conoci yo era un lobo solitario auuu pero viniste a mi vida y la mejoraste demasiado mailov, nunca olvidare el dia en el que nos conocimos porque ahi conoci al amor de mi vida, a mi mujer, a la madre de mis hijos :3, sabes espero quedarme contigo hasta el final porque dese que te conoci senti algo muy bonito que nos conectaba a los dos, aun recuerdo cuando nos estabamos conociendo y yo me sentia muy feliz porque sabia qeu estaba conociando a una persona maravillosa como mi noviecita hermosa, nunca dudes de mi amor porque desde el momento en el que te conoci te ame, y nunca deje ni dejare de hacerlo mi princesita", foto: "https://i.ibb.co/S7d6XmpL/Dise-o-sin-t-tulo.png" },
     { titulo: "El amor que siento hacia tí", texto: "Sabias algo? El amor que siento hacia ti es infinito porque cada dia te amo mas y mas, sabes eres la unica persona a la que le hablo tanto, lit nos hablamos diario mi amor, y la verdad yo soy tan feliz a tu lado mi amor :3, sabes nunca dudes de mmi amor hacia ti ya que mi manera de demosstrarlo es abarzandote y estar cerca de it, y yo soy tu chicle cariño :3. Ademas no puedo esperar mas a ya casarnos y verte con tu vestidito ASIKDJASKDCA, sabes nos conocimos desde 1 de secundaria y ya quiero dedicrle a nuestros nietos eso, y mi amor amo besarte en la frentesita bonita que tienes y amo cuanedo te pones en mik hombrito amo nuestrs abrazos, besos, mimos, amo todo de ti cariño amo todo lo que te incluye, amo ser tu novio y futuro esposo, amo verte riendote como lo hice hoy jeje t hice cosquilllas se t salio la kaka. Nunca dejes de amarme pork si lo haces estaria modo perrito abandonado amandote :c, nunca dejes de ser tu misma si mi amor? porque tal como eres , eres perfecta y no requieres cambiar nada de ti, jeje nos vemos el 3 de diciembre por cierto puse los emojis q dijiste para los dias del calendario JASJS y voy a intentar escribir el texto segun el emoji,  te amo nos vemos el 3 de diciembre muakmuak(t acuerdas q deciamos muak a los besitos jeje esq bueno almenos io tenia wewecha d decir amor m das besito? jeje) te amo muakmuak kieromuaks biebiemiamor biebi no biebie no nono si, asta el 3 de diciembre mailovovovvovovv :3 ", foto: "https://i.ibb.co/3P1LGkP/Uw-U.jpg" },
@@ -468,7 +494,7 @@ const CONFIG = {
     { titulo: "Soi tu wiwiwwi", texto: "Hola cariño jeje hoi dia m fui a votar con mi ma y la verdad te extrañe mucho cariño :c, estuve en la csa de mis abuelos y no paraba de pensar en ti mi vida sabes me di cuenta que eres todo lo que tengo ya que sin ti estoy solito :c, tmb en la tarde me dormi feaso JASJSJ y me desperte enojadisimo pork me despertaron sadafck, amor te amo demasiado jeje zoi tu wiwiwiwi por siempre porke te amo demasiado y se que tu tmb me amas cariño :3, seamos espositos por siempre si cariño? esk te amo mucho y no quiero dejarte nunca mi vida jeje :3 siempre estare para ti  no importa si tenemos problemas de vez en cuando ,yo te amare por siempre porque eres la mejor esposita del mundo, amo todo de ti mi vida hermosa de mi corazon te extraño demasiado, estuve toda la tarde aburrido mi amor :c, sabes ia quiero que sea marzo para volver a vernos cariño, peldon si esto queda corto pero quiero añadir algo aki jejejeje ya vas a ver :3 ", foto: "https://i.ibb.co/R47gNNYC/iwawaw.jpg" },
     { titulo: "Mi felix biased favorita :3", texto: "AMOOR llego el dia 8 y te queria decir que eres mi felix biased favorita, nunca habia conocido a nadie como tu y eso me encanta de ti :3, de hecho antes de conocerte casi q no conocia el kpop y aora chi, asta eskucho un poco aunq no mucho pero como tu dices k4os no es kpop :Cc USHH, mi amor desde que te conoci cambie mucho y para bien jeje ambos hemos cambiado y eso me gusta porque cada vez aprendemos juntos :3 jeje tenme paciencia porque no soy tan bueno como novio(aunque ya tenemos un año 🥺🥺🥺) gracias por tenerme tanta pacnciencia mi vida y escribo esto rapido porque me van a votar a mi cuarto rapido y ño se porke 9saodcacloaf, espero mañana si poder escribirte artas cosas y añadir cositas mi amor pelodn pero me van a votar pronto wuaa, te amo demasiado mi niña hermosa, amo que me ames aunque este gordito y feo y raro y vicioso, yo te amo como eres mi niña y por cierto me dijiste que querias enflakar o algo asi, m mandaste foto y m dijite q querias estar asi y te digo ke ÑO, estas muy bonita tal y como estas no necesita scambiar mi vida, eres muy bonita mi niña y nunca digas que no estas linda porque si lo estas mailov , amo tu cuerpito ño neceistas cambiar nada mi vida, amo tu pancita tus cachetotias´fr{-v{ñgsf´gwsz´fraek, te amo te amo te amo te amo tamare te amo ya me  van av otar creoawpd, eres la mejor novia del mundo mi niña porfififiififfiffiif no me dejes, sabes hoy dia estuve pensando mucho en ti porque siempre me haces sentir feliz y ahorita ño t veo :C justo es el primer lunes de vacaciones, aa quiero verte, dejame visitarte jeje te amo mucho y ya me votan a mi camita creo te amo mucho amooor :Ccc te amo muak nunca dejes de ser tu misma te amo porque eres tu y no necesito a nadie mas cariño te amo eres la mejor te amo te amo aun me acuerdo cuando nos estabamos conociendo y enamorando poco a poco jeje me acuerdo cuando me ponia nerviosito cuando me escribias cosas lindas aunque aun me sigo poniendo nervisio mi vida, siento que esta relacion es muy linda porque siento lo mismo que sentia al inicio mi vida mi amor por ti nunca ha disminuido mi amor :3 jeje te amo te amo tal como lo hacia el 28 de sep de 2025 incluso mas :3, aunque no siempre lo diga, mi amor por ti siempre ha aumentado y nunca he dejado de sentir amor por ti ni ha disminuido nada, aunque a veces no exrpeso tanto el amor que siento hacia ti, quiero que quede claro que te amo mucho :3 muakmauk ahora si me votan cairño te amo  ", foto: "https://i.ibb.co/Y7kCy9bH/320d061ca98b18ff7020221197abb484.jpg" },
     { titulo: "Siempre pienso en ti", texto: "Mi amor hoy es 9/12/26 aunque te escribo esto el 8 de diciembre, cada vez queda menos para navidad verdad? jeje, te queria decir que siempre pienso en ti, todo este dia que etuvite en el mol yo estuve pensando en ti, aunque estuve jugando siempre te tenia en  mis pensamientos porque te pienso mucho, incluso desde que eramos amigos nunca dejaba de pensar en ti, la verdad eres lo primero que pienso al despertar porke de lo primero que hago es escribirte oli AJSJ luego d ahi me levanto 🥺, hoy te extrañe demasaiado porque estuve jugando y yo queria q estes ahi mi vida :c, perdi artas veces, una hora y avance nada del juego amor :c, JASSK soy malisimo amor. Mi niña te adoro demasiado porque siempre estas ahi para mi nunca dejare de amarte porque yo siempre sere your only love komo dice la cancion, que por cierto la elegi yo porque esta cancion me hace recordar a nosotros mi vida, cuando aun eramos amigos y estabamos enamorandonos poco a poco, hoy no te pare de pensar y aunque talvez ni te lo creas, te extrañe demasiado mi vida te extrañe te extrañe y te extrañe cuanto quisiera que ya estes aca conmigo, sabes siempre te pienso mi vida eres la mejor novia del mundo cada vez queda menos para navidad y voy a prepararte algo muy bonito mi vida ya vas a ver,  te mereces hasta un diploma por ser la mas hermosa del universo, sabes cad que te veo me enamoro mas de tu linda carita  eres la chica mas linda que he conocido en toda mi vida, y espero que nunca lo dudes ni lo niegues cariñome. me la pase todo e l dia extrañandote cariño te amo mucho, voy a añadir algo abajo ya vas a ver jeej te amo", foto: "https://i.ibb.co/BHTT7fhp/bemyolnlyone.jpg" },
-    { titulo: "Placeholder 10", texto: "placeholder día 10: mensajebnitojeje", foto: "🥭" },
+    { titulo: "Cada vez queda menos para navidad", texto: "Ola mi amor cada vez queda menos para navidad y pues te amo porque esta va a ser nuestra segunda navidad juntos :3, amor estuve rediseñando la pagina porque vi que le faltaban cosas, mi amor cada dia te extraño mas y ya quiero  que estes a mi lado, eres la mejor novia  del mundo, cada dia me enamoro mas de ti y valoro mucho que estes a mi lado, siempre he pensado que vas a ser la persona con la que final. te amo mucho y no quiero pasar ni un dia mas sin ti a mi lado cariño, sabes eres mi refugio cuando me siento mal y el amor de mi vida cuando me siento bien :3, amo que me apoyes en todo y que a pesar de nuestros problemas sigamos estando juntos eso muestra que nos amamos de verdad mi vida, hoy no m hablaste mucho y me aburri :c, aunque medio que jugue me aburri tmb JAJS, te extraño demasiado , aun recuerdo cuando tenia miedo de expresar mis sentimientos contigo y era frio (SEGUN TU) ahora ya los expreso mas y la verdad te agradezco mucho, gracias por estar ahi en mis peores y mejores momentos cariño, no se como m amabas en mi version de 2025 JAJS, la verdad  eres la mejor novia que existe gracias por darme tantas cosas y perdon por aveces ser un mal novio, aunque ahora no nos podamos ver, mi amor por ti no disminuye ni disminuyo nada porfavor cuidate mucho mi vida que haria sin el amor de mi vida? te amo le estuve añadiendo cosas a la pagina aunq son pequeñas creo q la asen mas bonita, te amo mucho muakmuak  ", foto: "https://i.ibb.co/Dfz8N3bH/descarga.jpg" },
     { titulo: "Placeholder 11", texto: "placeholder día 11: mensajebnitojeje", foto: "🍋" },
     { titulo: "Placeholder 12", texto: "placeholder día 12: mensajebnitojeje", foto: "🥥" },
     { titulo: "Placeholder 13", texto: "placeholder día 13: mensajebnitojeje", foto: "🫐" },
@@ -486,6 +512,87 @@ const CONFIG = {
   ],
 };
 /* ============================================================ */
+
+/* --- utilidades --- */
+const leer = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const guardar = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+const vib = ms => { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {} };
+
+const musica = new Audio("musica.mp3");
+musica.loop = true;
+musica.volume = 0.3;
+let silencio = leer("adviento_silencio") === "1";
+musica.muted = silencio;
+
+let _ac = null;
+function ac() {
+  try {
+    if (!_ac) _ac = new (window.AudioContext || window.webkitAudioContext)();
+    if (_ac.state === "suspended") _ac.resume();
+  } catch (e) {}
+  return _ac;
+}
+function nota(freq, ini, dur, tipo, vol) {
+  if (silencio) return;
+  const c = ac(); if (!c) return;
+  const t = c.currentTime + ini;
+  const o = c.createOscillator(), g = c.createGain();
+  o.type = tipo || "sine"; o.frequency.setValueAtTime(freq, t);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol || 0.15, t + 0.01);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g); g.connect(c.destination);
+  o.start(t); o.stop(t + dur + 0.02);
+}
+const Sonido = {
+  pop()     { nota(520, 0, 0.12, "sine", 0.18); nota(780, 0.05, 0.1, "sine", 0.12); },
+  ding()    { nota(1046, 0, 0.5, "sine", 0.16); nota(1568, 0.08, 0.6, "sine", 0.1); },
+  toc()     { nota(180, 0, 0.09, "triangle", 0.25); nota(150, 0.14, 0.09, "triangle", 0.2); },
+  acierto() { nota(660, 0, 0.14, "sine", 0.16); nota(880, 0.12, 0.2, "sine", 0.16); },
+  error()   { nota(220, 0, 0.18, "sawtooth", 0.08); nota(165, 0.14, 0.24, "sawtooth", 0.08); },
+  come()    { nota(700, 0, 0.07, "square", 0.06); nota(990, 0.05, 0.08, "square", 0.05); }
+};
+function arrancarMusica() { ac(); musica.play().catch(() => {}); }
+
+const btnSonido = document.getElementById("btnSonido");
+function pintarSonido() { btnSonido.textContent = silencio ? "🔇" : "🔊"; }
+btnSonido.addEventListener("click", () => {
+  silencio = !silencio; musica.muted = silencio;
+  guardar("adviento_silencio", silencio ? "1" : "0");
+  pintarSonido();
+  if (!silencio) ac();
+});
+pintarSonido();
+
+let _tt;
+function toast(t) {
+  const el = document.getElementById("toast");
+  el.textContent = t; el.classList.add("visible");
+  clearTimeout(_tt); _tt = setTimeout(() => el.classList.remove("visible"), 2600);
+}
+
+function confeti() {
+  const em = ["❤️", "⭐", "✨", "🎄", "💖"];
+  for (let i = 0; i < 28; i++) {
+    const e = document.createElement("div");
+    e.className = "confeti"; e.textContent = em[i % em.length];
+    e.style.left = Math.random() * 100 + "vw";
+    e.style.fontSize = (14 + Math.random() * 16) + "px";
+    e.style.animationDuration = (2 + Math.random() * 2) + "s";
+    e.style.animationDelay = (Math.random() * 0.5) + "s";
+    document.body.appendChild(e);
+    setTimeout(() => e.remove(), 4800);
+  }
+}
+
+function tocoMascota() { Sonido.pop(); vib(25); }
+
+(function () {
+  const h = new Date().getHours(), s = CONFIG.saludos || {};
+  const t = h >= 5 && h < 12 ? s.manana : h >= 12 && h < 19 ? s.tarde : s.noche;
+  const el = document.getElementById("saludo");
+  if (t) el.textContent = t; else el.style.display = "none";
+})();
 
 /* --- cielo --- */
 (function () {
@@ -546,24 +653,51 @@ function ponerFoto(el, foto) {
 }
 
 const grid = document.getElementById("grid");
+const hechos = new Set((leer("adviento_abiertos") || "").split(",").filter(Boolean).map(Number));
+const puertas = [];
+const tarjeta = document.querySelector("#modal .tarjeta");
+function abrirDia(dia) {
+  const item = CONFIG.dias[dia - 1], icono = ICONOS[(dia - 1) % ICONOS.length];
+  const primera = !hechos.has(dia);
+  hechos.add(dia); guardar("adviento_abiertos", [...hechos].join(","));
+  puertas[dia - 1].classList.add("abierta");
+  puertas[dia - 1].classList.remove("hoy");
+  document.getElementById("mIcono").textContent = icono;
+  document.getElementById("mFecha").textContent = dia + " de diciembre";
+  document.getElementById("mTitulo").textContent = item.titulo || "";
+  ponerFoto(document.getElementById("mFoto"), item.foto);
+  document.getElementById("mMensaje").textContent = item.texto;
+  modal.classList.add("visible"); document.body.classList.add("bloqueado");
+  tarjeta.scrollTop = 0;
+  Sonido.ding(); vib(25);
+  if (primera) confeti();
+}
+
 CONFIG.dias.forEach((item, i) => {
   const dia = i + 1, icono = ICONOS[i % ICONOS.length];
   const b = document.createElement("button");
   b.className = "puerta";
   b.innerHTML = `<span class="icono">${icono}</span><span class="numero">${dia}</span>`;
-  if (!abierto(dia)) { b.classList.add("bloqueada"); b.title = "Se abre el " + dia + " de diciembre"; }
+  if (!abierto(dia)) b.classList.add("bloqueada");
+  else if (hechos.has(dia)) b.classList.add("abierta");
+  else if (dia === diaActualFecha()) b.classList.add("hoy");
   b.addEventListener("click", () => {
-    if (!abierto(dia)) return;
-    b.classList.add("abierta");
-    document.getElementById("mIcono").textContent = icono;
-    document.getElementById("mFecha").textContent = dia + " de diciembre";
-    document.getElementById("mTitulo").textContent = item.titulo || "";
-    ponerFoto(document.getElementById("mFoto"), item.foto);
-    document.getElementById("mMensaje").textContent = item.texto;
-    modal.classList.add("visible"); document.body.classList.add("bloqueado");
+    if (!abierto(dia)) {
+      const faltan = Math.max(1, Math.ceil((new Date(CONFIG.año, 11, dia) - new Date()) / 86400000));
+      b.classList.remove("tiembla"); void b.offsetWidth; b.classList.add("tiembla");
+      Sonido.toc(); vib([30, 40, 30]);
+      toast("Faltan " + faltan + (faltan === 1 ? " día" : " días") + " para abrir este, paciencia mi amor :3");
+      return;
+    }
+    abrirDia(dia);
   });
+  puertas.push(b);
   grid.appendChild(b);
 });
+
+function diaActualFecha() { return diaDeHoy; }
+
+document.addEventListener("keydown", e => { if (e.key === "Escape" && modal.classList.contains("visible")) cerrarModal(); });
 
 document.getElementById("cerrarX").addEventListener("click", cerrarModal);
 modal.addEventListener("click", e => { if (e.target === modal) cerrarModal(); });
@@ -585,42 +719,50 @@ modal.addEventListener("click", e => { if (e.target === modal) cerrarModal(); })
   setInterval(actualizar, 1000);
 })();
 
-/* --- mascota --- */
+/* --- mascotas (click y charla espontánea) --- */
 (function () {
+  const bocas = [];
+  function mostrarFrase(el, burbuja, texto, st) {
+    burbuja.textContent = texto;
+    burbuja.classList.add("visible");
+    el.style.animationDelay = "0s";
+    el.classList.remove("salta");
+    void el.offsetWidth;
+    el.classList.add("salta");
+    clearTimeout(st.timer);
+    st.timer = setTimeout(() => burbuja.classList.remove("visible"), 4500);
+  }
+
+  // Mascota principal
   const zona = document.getElementById("mascotaZona");
   const img = document.getElementById("mascotaImg");
   const burbuja = document.getElementById("burbuja");
-  if (!CONFIG.mascota || !CONFIG.frases || !CONFIG.frases.length) return;
-  img.src = CONFIG.mascota;
-  zona.style.display = "block";
-  let ultima = -1, timer;
-  img.addEventListener("click", () => {
-    let i;
-    do { i = Math.floor(Math.random() * CONFIG.frases.length); }
-    while (i === ultima && CONFIG.frases.length > 1);
-    ultima = i;
-    burbuja.textContent = CONFIG.frases[i];
-    burbuja.classList.add("visible");
-    img.classList.remove("salta");
-    void img.offsetWidth;
-    img.classList.add("salta");
-    clearTimeout(timer);
-    timer = setTimeout(() => burbuja.classList.remove("visible"), 4500);
-  });
-  img.addEventListener("animationend", e => {
-    if (e.animationName === "mascotaSalta") img.classList.remove("salta");
-  });
-})();
+  if (CONFIG.mascota && CONFIG.frases && CONFIG.frases.length) {
+    img.src = CONFIG.mascota;
+    zona.style.display = "block";
+    const st = { ultima: -1, timer: null };
+    bocas.push({ el: img, burbuja, st });
+    img.addEventListener("click", () => {
+      let i;
+      do { i = Math.floor(Math.random() * CONFIG.frases.length); }
+      while (i === st.ultima && CONFIG.frases.length > 1);
+      st.ultima = i;
+      tocoMascota();
+      mostrarFrase(img, burbuja, CONFIG.frases[i], st);
+    });
+    img.addEventListener("animationend", e => {
+      if (e.animationName === "mascotaSalta") img.classList.remove("salta");
+    });
+  }
 
-/* --- mascotas extra --- */
-(function () {
+  // Mascotas extra
   const cont = document.getElementById("mascotasExtra");
   (CONFIG.mascotas || []).forEach(m => {
     if (!m.img || !m.frases || !m.frases.length) return;
     const col = document.createElement("div");
     col.className = "mascota-col";
-    const burbuja = document.createElement("div");
-    burbuja.className = "burbuja";
+    const bExtra = document.createElement("div");
+    bExtra.className = "burbuja";
     let el;
     if (m.img.startsWith("http")) {
       el = document.createElement("img");
@@ -633,29 +775,46 @@ modal.addEventListener("click", e => { if (e.target === modal) cerrarModal(); })
     }
     el.classList.add("mascota-img");
     el.style.animationDelay = "-" + (Math.random() * 3).toFixed(2) + "s";
-    col.appendChild(burbuja);
+    col.appendChild(bExtra);
     col.appendChild(el);
     cont.appendChild(col);
 
-    let ultima = -1, timer;
+    const st = { ultima: -1, timer: null };
+    bocas.push({ el, burbuja: bExtra, st });
     el.addEventListener("click", () => {
       let i;
       do { i = Math.floor(Math.random() * m.frases.length); }
-      while (i === ultima && m.frases.length > 1);
-      ultima = i;
-      burbuja.textContent = m.frases[i];
-      burbuja.classList.add("visible");
-      el.style.animationDelay = "0s";
-      el.classList.remove("salta");
-      void el.offsetWidth;
-      el.classList.add("salta");
-      clearTimeout(timer);
-      timer = setTimeout(() => burbuja.classList.remove("visible"), 4500);
+      while (i === st.ultima && m.frases.length > 1);
+      st.ultima = i;
+      tocoMascota();
+      mostrarFrase(el, bExtra, m.frases[i], st);
     });
     el.addEventListener("animationend", ev => {
       if (ev.animationName === "mascotaSalta") el.classList.remove("salta");
     });
   });
+
+  // Charla espontánea cada cierto tiempo sin necesidad de dar click
+  const esp = CONFIG.frasesEspontaneas || [];
+  let ultEsp = -1;
+  function charlaEspontanea() {
+    const prox = 9000 + Math.random() * 9000; // entre 9 y 18 segundos
+    setTimeout(() => {
+      const regaloOculto = document.getElementById("pantallaRegalo").classList.contains("oculta");
+      if (regaloOculto && bocas.length && esp.length) {
+        const libres = bocas.filter(b => !b.burbuja.classList.contains("visible"));
+        const pool = libres.length ? libres : bocas;
+        const elegida = pool[Math.floor(Math.random() * pool.length)];
+        let k;
+        do { k = Math.floor(Math.random() * esp.length); }
+        while (k === ultEsp && esp.length > 1);
+        ultEsp = k;
+        mostrarFrase(elegida.el, elegida.burbuja, esp[k], elegida.st);
+      }
+      charlaEspontanea();
+    }, prox);
+  }
+  charlaEspontanea();
 })();
 
 /* --- snake --- */
@@ -666,12 +825,12 @@ modal.addEventListener("click", e => { if (e.target === modal) cerrarModal(); })
   const esFoto = s => /^https?:|\.(png|jpe?g|webp|gif|svg)$/i.test(s);
   const fotos = {};
   M.forEach(m => { if (esFoto(m.img)) { const im = new Image(); im.src = m.img; fotos[m.nombre] = im; } });
-  let elegido = 0, cell = 24, snake, dir, cola, manzana, puntos = 0, record = 0, timer, vivo = false, vel = 165, tAv;
+  let elegido = (parseInt(leer("adviento_snake_pj"), 10) || 0) % M.length, cell = 24, snake, dir, cola, manzana, puntos = 0, record = 0, timer, vivo = false, vel = 165, tAv;
   try { record = parseInt(localStorage.getItem("snakeRecord"), 10) || 0; } catch (e) {}
 
   M.forEach((m, i) => {
     const b = document.createElement("button");
-    b.className = "snake-op" + (i === 0 ? " sel" : "");
+    b.className = "snake-op" + (i === elegido ? " sel" : "");
     const av = document.createElement("span");
     av.className = "snake-av";
     if (esFoto(m.img)) { const im = document.createElement("img"); im.src = m.img; im.alt = ""; av.appendChild(im); }
@@ -679,7 +838,7 @@ modal.addEventListener("click", e => { if (e.target === modal) cerrarModal(); })
     const nom = document.createElement("span");
     nom.textContent = m.nombre;
     b.appendChild(av); b.appendChild(nom);
-    b.addEventListener("click", () => { elegido = i; [...lista.children].forEach((x, k) => x.classList.toggle("sel", k === i)); });
+    b.addEventListener("click", () => { elegido = i; guardar("adviento_snake_pj", i); [...lista.children].forEach((x, k) => x.classList.toggle("sel", k === i)); });
     lista.appendChild(b);
   });
 
@@ -734,7 +893,7 @@ modal.addEventListener("click", e => { if (e.target === modal) cerrarModal(); })
   function fin() {
     vivo = false; clearTimeout(timer);
     const nuevo = puntos > record;
-    if (nuevo) { record = puntos; try { localStorage.setItem("snakeRecord", record); } catch (e) {} }
+    if (nuevo) { confeti(); Sonido.acierto(); record = puntos; try { localStorage.setItem("snakeRecord", record); } catch (e) {} }
     marcador();
     $("snakeFinTxt").textContent = "Puntos: " + puntos + (nuevo ? " 🏆 ¡nuevo récord!" : "");
     $("snakeFin").classList.add("visible");
@@ -749,7 +908,7 @@ modal.addEventListener("click", e => { if (e.target === modal) cerrarModal(); })
     const cuerpo = come ? snake : snake.slice(0, -1);
     if (cuerpo.some(s => s.x === x && s.y === y)) return fin();
     snake.unshift({ x, y });
-    if (come) { puntos++; vel = Math.max(90, 165 - puntos * 3); aviso("+1 " + manzana.m.nombre); nueva(); }
+    if (come) { Sonido.come(); vib(20); puntos++; vel = Math.max(90, 165 - puntos * 3); aviso("+1 " + manzana.m.nombre); nueva(); }
     else snake.pop();
     marcador(); pintar();
   }
@@ -845,8 +1004,8 @@ modal.addEventListener("click", e => { if (e.target === modal) cerrarModal(); })
         const botones = cont.querySelectorAll(".quiz-op");
         botones[q.ok].classList.add("bien");
         botones[q.ok].textContent = "✓ " + botones[q.ok].textContent;
-        if (k === q.ok) aciertos++;
-        else { b.classList.add("mal"); b.textContent = "✗ " + b.textContent; }
+        if (k === q.ok) { aciertos++; Sonido.acierto(); vib(25); }
+        else { b.classList.add("mal"); b.textContent = "✗ " + b.textContent; Sonido.error(); vib(60); }
         setTimeout(() => { i++; if (i < Q.length) pregunta(); else final(); }, 1200);
       });
       cont.appendChild(b);
@@ -859,6 +1018,10 @@ modal.addEventListener("click", e => { if (e.target === modal) cerrarModal(); })
     cont.innerHTML = "";
     cont.appendChild(div("quiz-titulo", "Resultado"));
     cont.appendChild(div("quiz-puntaje", aciertos + " / " + Q.length));
+    const mejor = Math.max(aciertos, parseInt(leer("adviento_quiz_mejor"), 10) || 0);
+    guardar("adviento_quiz_mejor", mejor);
+    cont.appendChild(div("quiz-prog", "Tu mejor puntaje: " + mejor + " / " + Q.length));
+    if (f >= 0.7) { confeti(); Sonido.acierto(); }
     cont.appendChild(div("quiz-msg", msg || ""));
     const b = document.createElement("button");
     b.className = "quiz-btn";
@@ -874,10 +1037,7 @@ const caja = document.getElementById("cajaWrap");
 caja.addEventListener("click", () => {
   if (caja.classList.contains("abriendo")) return;
   caja.classList.add("abriendo");
-  const musica = new Audio("musica.mp3");
-  musica.loop = true;
-  musica.volume = 0.3;
-  musica.play().catch(e => alert("Error de audio: " + e.message));
+  arrancarMusica();
   document.getElementById("contenido").classList.add("visible");
   setTimeout(() => document.getElementById("pantallaRegalo").classList.add("oculta"), 750);
 });
