@@ -268,6 +268,19 @@
 .btn-culpable { background: linear-gradient(160deg,#8a1a3a,#4a0b1c); color: var(--dorado-suave); border: 1.5px solid var(--dorado); border-radius: 999px; padding: 10px 20px; font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 600; cursor: pointer; box-shadow: 0 3px 0 rgba(217,171,69,.75), 0 6px 14px rgba(0,0,0,.35); }
 .culpable-aviso { margin-top: 10px; padding: 12px 14px; border-radius: 14px; background: rgba(217,171,69,.14); border: 1px solid rgba(217,171,69,.45); color: var(--dorado-suave); font-size: 17px; line-height: 1.45; animation: aparecer .3s ease; }
 .culpable-revelado { margin-top: 10px; padding: 14px; border-radius: 14px; background: var(--cristal); color: var(--tinta); font-size: 18px; line-height: 1.45; animation: aparecer .3s ease; }
+
+.corazon-zona { position: relative; max-width: 360px; margin: 34px auto 10px; padding: 18px 16px 22px; border-radius: 18px; border: 1px solid rgba(217,171,69,0.4); background: rgba(0,0,0,0.22); text-align: center; overflow: hidden; user-select: none; -webkit-user-select: none; }
+.corazon-titulo { font-family: 'Mountains of Christmas', cursive; font-size: 30px; color: var(--rojo-titulo); margin-bottom: 4px; }
+.corazon-btn { position: relative; width: 150px; height: 150px; border: none; background: transparent; font-size: 110px; line-height: 1; cursor: pointer; touch-action: manipulation; filter: drop-shadow(0 0 18px rgba(207,53,82,0.6)); animation: latido 1.6s ease-in-out infinite; }
+.corazon-btn.sin-latido { animation: none; }
+.corazon-btn.pum { animation: pum .18s ease-out; }
+@keyframes latido { 0%,100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+@keyframes pum { 0% { transform: scale(1); } 40% { transform: scale(0.86); } 100% { transform: scale(1); } }
+.corazon-mas { position: absolute; z-index: 2; pointer-events: none; font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 26px; color: var(--dorado-suave); text-shadow: 0 2px 8px rgba(0,0,0,.6); animation: subirMas 1s ease-out forwards; }
+@keyframes subirMas { 0% { opacity: 1; transform: translate(-50%, 0) scale(.8); } 100% { opacity: 0; transform: translate(-50%, -90px) scale(1.25); } }
+.corazon-cuenta { font-family: 'Playfair Display', Georgia, serif; font-size: 42px; font-weight: 700; color: var(--dorado-suave); margin-top: 2px; line-height: 1.1; }
+.corazon-sub { font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: var(--verde-kicker); font-family: Georgia, serif; margin-top: 2px; }
+.corazon-msj { font-size: 19px; line-height: 1.5; margin-top: 14px; opacity: .92; }
 </style>
 </head>
 <body>
@@ -328,6 +341,13 @@
     <div class="torta-texto" id="tortaTexto"></div>
   </div>
   <div id="interro" class="interro"></div>
+  <div id="corazonZona" class="corazon-zona">
+    <div class="corazon-titulo" id="corazonTitulo"></div>
+    <button id="corazonBtn" class="corazon-btn" aria-label="Corazón"></button>
+    <div class="corazon-cuenta" id="corazonCuenta">0</div>
+    <div class="corazon-sub" id="corazonEtiqueta"></div>
+    <div class="corazon-msj" id="corazonMsj"></div>
+  </div>
   <footer>Feliz navidad mi preciosita :33</footer>
 </div>
 
@@ -387,6 +407,12 @@ const CONFIG = {
   para: "Para: el amor de mi vida (ozea Ashley Juliana Vargas Vega)",
   intro: "Mi amor, talvez io no tenga plata para conseguirte un calendario de adviento real, pero puedo hacerte uno con lo que puedo hacer :3, abre uno cada dia",
   año: 2026,
+  corazon: {
+    icono: "❤️",
+    titulo: "Toka mi korasonmivida",
+    etiqueta: "veces que lo has tocado",
+    mensaje: "JEJEahora no ai nada aqui, pero ya vas a ver voy a poner kosas, te amo mi vida :3"
+  },
   torta: {
     anfitriona: 1, // 0 = Felix (fefi), 1 = Bardale, 2 = Caballerito, 3 = Pochita, 4 = Asa
     culpable: 2,   // 0..4 (elige quién se comió la torta)
@@ -556,7 +582,8 @@ const CONFIG = {
     "Añaseoo yia etamos 3 de diciembre, bardales me dijo que nunca te va a abandonar y que te ama mucho, te recomiendo k le des muchos besitos a tu esposito"
   ],
   desde: "2025-09-28T02:00:00-05:00",
-  modoPrueba: false,
+  modoPrueba: true,
+  corazonLate: true,
   dias: [
     { titulo: "Nuestros inicios ", texto: "Mi amor, cuando te conoci yo era un lobo solitario auuu pero viniste a mi vida y la mejoraste demasiado mailov, nunca olvidare el dia en el que nos conocimos porque ahi conoci al amor de mi vida, a mi mujer, a la madre de mis hijos :3, sabes espero quedarme contigo hasta el final porque dese que te conoci senti algo muy bonito que nos conectaba a los dos, aun recuerdo cuando nos estabamos conociendo y yo me sentia muy feliz porque sabia qeu estaba conociando a una persona maravillosa como mi noviecita hermosa, nunca dudes de mi amor porque desde el momento en el que te conoci te ame, y nunca deje ni dejare de hacerlo mi princesita", foto: "https://i.ibb.co/S7d6XmpL/Dise-o-sin-t-tulo.png" },
     { titulo: "El amor que siento hacia tí", texto: "Sabias algo? El amor que siento hacia ti es infinito porque cada dia te amo mas y mas, sabes eres la unica persona a la que le hablo tanto, lit nos hablamos diario mi amor, y la verdad yo soy tan feliz a tu lado mi amor :3, sabes nunca dudes de mmi amor hacia ti ya que mi manera de demosstrarlo es abarzandote y estar cerca de it, y yo soy tu chicle cariño :3. Ademas no puedo esperar mas a ya casarnos y verte con tu vestidito ASIKDJASKDCA, sabes nos conocimos desde 1 de secundaria y ya quiero dedicrle a nuestros nietos eso, y mi amor amo besarte en la frentesita bonita que tienes y amo cuanedo te pones en mik hombrito amo nuestrs abrazos, besos, mimos, amo todo de ti cariño amo todo lo que te incluye, amo ser tu novio y futuro esposo, amo verte riendote como lo hice hoy jeje t hice cosquilllas se t salio la kaka. Nunca dejes de amarme pork si lo haces estaria modo perrito abandonado amandote :c, nunca dejes de ser tu misma si mi amor? porque tal como eres , eres perfecta y no requieres cambiar nada de ti, jeje nos vemos el 3 de diciembre por cierto puse los emojis q dijiste para los dias del calendario JASJS y voy a intentar escribir el texto segun el emoji,  te amo nos vemos el 3 de diciembre muakmuak(t acuerdas q deciamos muak a los besitos jeje esq bueno almenos io tenia wewecha d decir amor m das besito? jeje) te amo muakmuak kieromuaks biebiemiamor biebi no biebie no nono si, asta el 3 de diciembre mailovovovvovovv :3 ", foto: "https://i.ibb.co/3P1LGkP/Uw-U.jpg" },
@@ -1281,6 +1308,77 @@ const Mascotas = (function () {
     cont.appendChild(z);
   }
   pintar();
+})();
+
+/* --- corazón clicker --- */
+const Corazon = (function () {
+  const C = CONFIG.corazon || {};
+  const $ = id => document.getElementById(id);
+  const CLAVE = "adviento_corazon";
+  const zona = $("corazonZona"), btn = $("corazonBtn"), cuenta = $("corazonCuenta");
+
+  /* Todo lo que cambia vive aquí. Para ampliar, agrega campos nuevos. */
+  const estado = { clicks: 0, porClick: 1, porSegundo: 0 };
+
+  /* Funciones que se ejecutan cada vez que cambia el estado: f(estado) */
+  const ganchos = [];
+
+  function cargar() {
+    try {
+      const d = JSON.parse(localStorage.getItem(CLAVE) || "null");
+      if (d) Object.assign(estado, d);
+    } catch (e) {}
+  }
+  function guardar() {
+    try { localStorage.setItem(CLAVE, JSON.stringify(estado)); } catch (e) {}
+  }
+
+  const formato = n => Math.floor(n).toLocaleString("es");
+  function pintar() { cuenta.textContent = formato(estado.clicks); }
+
+  /* Suma, actualiza la pantalla, avisa a los ganchos y guarda */
+  function ganar(n) {
+    estado.clicks += n;
+    pintar();
+    ganchos.forEach(f => f(estado));
+    guardar();
+  }
+
+  /* Texto que sube y se desvanece dentro de la zona */
+  function flotar(texto, x, y) {
+    const el = document.createElement("div");
+    el.className = "corazon-mas";
+    el.textContent = texto;
+    el.style.left = x + "px";
+    el.style.top = y + "px";
+    zona.appendChild(el);
+    el.addEventListener("animationend", () => el.remove());
+  }
+
+  function tocar(e) {
+    const r = zona.getBoundingClientRect();
+    const x = (e.clientX ? e.clientX - r.left : r.width / 2) + (Math.random() * 30 - 15);
+    const y = (e.clientY ? e.clientY - r.top : r.height / 2) - 20;
+    ganar(estado.porClick);
+    flotar("+" + formato(estado.porClick), x, y);
+    btn.classList.remove("pum"); void btn.offsetWidth; btn.classList.add("pum");
+    try { if (navigator.vibrate) navigator.vibrate(15); } catch (err) {}
+  }
+
+  /* Producción pasiva: hoy porSegundo vale 0, así que no hace nada */
+  setInterval(() => { if (estado.porSegundo > 0) ganar(estado.porSegundo); }, 1000);
+
+  $("corazonTitulo").textContent = C.titulo || "";
+  $("corazonEtiqueta").textContent = C.etiqueta || "toques";
+  $("corazonMsj").textContent = C.mensaje || "";
+  btn.textContent = C.icono || "❤️";
+  if (CONFIG.corazonLate === false) btn.classList.add("sin-latido");
+  cargar();
+  pintar();
+  btn.addEventListener("click", tocar);
+  btn.addEventListener("animationend", e => { if (e.animationName === "pum") btn.classList.remove("pum"); });
+
+  return { estado, ganchos, ganar, flotar, pintar, guardar };
 })();
 
 /* --- apertura del regalo --- */
