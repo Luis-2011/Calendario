@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+	<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
@@ -281,6 +281,35 @@
 .corazon-cuenta { font-family: 'Playfair Display', Georgia, serif; font-size: 42px; font-weight: 700; color: var(--dorado-suave); margin-top: 2px; line-height: 1.1; }
 .corazon-sub { font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: var(--verde-kicker); font-family: Georgia, serif; margin-top: 2px; }
 .corazon-msj { font-size: 19px; line-height: 1.5; margin-top: 14px; opacity: .92; }
+
+.corazon-mas.auto { font-size: 18px; color: #ff9db0; }
+.corazon-cps { font-family: Georgia, serif; font-size: 15px; letter-spacing: 1px; color: var(--dorado-suave); margin-top: 6px; min-height: 18px; }
+.corazon-aviso { max-width: 300px; margin: 0 auto; padding: 0 12px; max-height: 0; overflow: hidden; border-radius: 12px; background: var(--cristal); color: var(--tinta); font-size: 16px; font-weight: 600; line-height: 1.3; opacity: 0; transition: max-height .3s, opacity .25s, margin .3s, padding .3s; }
+.corazon-aviso.visible { max-height: 90px; padding: 8px 12px; margin: 12px auto 0; opacity: 1; }
+.tienda-titulo { font-family: 'Playfair Display', Georgia, serif; font-size: 20px; font-weight: 700; margin: 22px 0 10px; color: var(--crema); }
+.mejora { display: block; width: 100%; text-align: left; margin: 0 0 10px; padding: 10px; border-radius: 14px; border: 1.5px solid rgba(217,171,69,.35); background: rgba(255,255,255,.05); color: var(--crema); font-family: 'Cormorant Garamond', serif; cursor: pointer; overflow: hidden; touch-action: manipulation; }
+.mejora-fila { display: flex; gap: 10px; align-items: center; }
+.mejora-img { width: 54px; height: 54px; flex: none; border-radius: 12px; overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 32px; background: rgba(0,0,0,.3); }
+.mejora-img img { width: 100%; height: 100%; object-fit: cover; }
+.mejora-cuerpo { flex: 1; min-width: 0; }
+.mejora-nombre { display: flex; justify-content: space-between; gap: 8px; font-size: 19px; font-weight: 700; }
+.mejora-nv { color: var(--dorado-suave); font-family: Georgia, serif; font-size: 13px; letter-spacing: 1px; padding-top: 4px; }
+.mejora-desc { font-size: 15px; opacity: .85; line-height: 1.3; }
+.mejora-info { font-size: 13px; color: var(--verde-kicker); font-family: Georgia, serif; margin-top: 2px; }
+.mejora-pie { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; font-size: 17px; font-weight: 700; color: var(--dorado-suave); }
+.mejora-etq { font-family: Georgia, serif; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; }
+.mejora-barra { height: 6px; border-radius: 3px; background: rgba(255,255,255,.12); margin-top: 6px; overflow: hidden; }
+.mejora-barra > div { height: 100%; width: 0; background: var(--rojo-titulo); transition: width .25s, background .25s; }
+.mejora.oculta { opacity: .55; cursor: default; }
+.mejora.casi { border-color: var(--dorado); }
+.mejora.casi .mejora-barra > div { background: var(--dorado); }
+.mejora.casi .mejora-etq { color: #ffd76a; animation: parpadeo .9s ease-in-out infinite; }
+.mejora.lista { border-color: #5fd08e; animation: brilloLista 1.2s ease-in-out infinite; }
+.mejora.lista .mejora-barra > div { background: #5fd08e; }
+.mejora.lista .mejora-etq { color: #8df0b3; }
+@keyframes parpadeo { 0%,100% { opacity: 1; } 50% { opacity: .45; } }
+@keyframes brilloLista { 0%,100% { box-shadow: 0 0 8px rgba(95,208,142,.3); } 50% { box-shadow: 0 0 20px rgba(95,208,142,.8); } }
+.mejora.compra { animation: pum .25s ease-out; }
 </style>
 </head>
 <body>
@@ -346,7 +375,11 @@
     <button id="corazonBtn" class="corazon-btn" aria-label="Corazón"></button>
     <div class="corazon-cuenta" id="corazonCuenta">0</div>
     <div class="corazon-sub" id="corazonEtiqueta"></div>
+    <div class="corazon-cps" id="corazonCps"></div>
     <div class="corazon-msj" id="corazonMsj"></div>
+    <div class="corazon-aviso" id="corazonAviso"></div>
+    <div class="tienda-titulo">Mejoras</div>
+    <div id="corazonTienda"></div>
   </div>
   <footer>Feliz navidad mi preciosita :33</footer>
 </div>
@@ -410,8 +443,15 @@ const CONFIG = {
   corazon: {
     icono: "❤️",
     titulo: "Toka mi korasonmivida",
-    etiqueta: "veces que lo has tocado",
-    mensaje: "JEJEahora no ai nada aqui, pero ya vas a ver voy a poner kosas, te amo mi vida :3"
+    etiqueta: "corazones",
+    mensaje: "Hoy añadi a tu esposito virtual :3 mañana añado mas kiosas amor ",
+    porClick: 1,
+    offlineMaxHoras: 5,
+    hitos: [5, 10, 25],
+    mejoras: [
+      { id: "auto", nombre: "AutoCorazon :3", img: "https://i.imgur.com/jd6Qrzp.png", desc: "Toka el corazon automaticamente", base: 10, mult: 1.35, cps: 1, revelar: 0 },
+      { id: "mejora2", nombre: "Bardales", img: "https://i.ibb.co/v6JBRrYj/ileneledifinonfantcuatromil.png", desc: "Tu esposito virtual te ayuda :3", base: 120, mult: 1.4, cps: 15 }
+    ]
   },
   torta: {
     anfitriona: 1, // 0 = Felix (fefi), 1 = Bardale, 2 = Caballerito, 3 = Pochita, 4 = Asa
@@ -582,7 +622,7 @@ const CONFIG = {
     "Añaseoo yia etamos 3 de diciembre, bardales me dijo que nunca te va a abandonar y que te ama mucho, te recomiendo k le des muchos besitos a tu esposito"
   ],
   desde: "2025-09-28T02:00:00-05:00",
-  modoPrueba: true,
+  modoPrueba: false,
   corazonLate: true,
   dias: [
     { titulo: "Nuestros inicios ", texto: "Mi amor, cuando te conoci yo era un lobo solitario auuu pero viniste a mi vida y la mejoraste demasiado mailov, nunca olvidare el dia en el que nos conocimos porque ahi conoci al amor de mi vida, a mi mujer, a la madre de mis hijos :3, sabes espero quedarme contigo hasta el final porque dese que te conoci senti algo muy bonito que nos conectaba a los dos, aun recuerdo cuando nos estabamos conociendo y yo me sentia muy feliz porque sabia qeu estaba conociando a una persona maravillosa como mi noviecita hermosa, nunca dudes de mi amor porque desde el momento en el que te conoci te ame, y nunca deje ni dejare de hacerlo mi princesita", foto: "https://i.ibb.co/S7d6XmpL/Dise-o-sin-t-tulo.png" },
@@ -600,7 +640,7 @@ const CONFIG = {
     { titulo: "En esta y en mil vidas mas", texto: "Cariño estamos 13 de diciembre, ya pasamos mas de la mitad de este calendario mi amor :3, sabes yo te escogeria en este y en mil vidas mas porque eres unica  y te amo demasiado, me importas mucho mi vida jeje yo siempre te elegiria en esta vida y te eligiria en mil vidas mas :3 porqe nuestro amor es muy bonito y me gustaria estar contigo para siempre ya que eres la mejor novia del mundo sabes te stoy extrañando mucho ultimamente, BAFYAA en las tardes me siento solito sin ti hoy soñe que estabamos en el colegio y me desperte y me quise volver a dormir JASSJ, te extraño extraño verte en persona y extraño nuestras llamadas kasi diarias amor :c, te amo mucho eres la mejor novia del mundo y amo tu forma de ser amo todo de ti mi vida, gracias por ser la mejor novia dle mundo  nunca dejes de ser asi, sabes nuca dejare de amarte porque nunca he amado a alguien tanto como te amo a ti :3 , malditasea ia me van a votar te amo perdon por escribir tan poco:c ", foto: "https://i.ibb.co/WN2z0fvP/diatrece.jpg" },
     { titulo: "Nuestro bonito amor", texto: "HOLAAA MI NIÑA, escribo esto mientras jugamos BAFTYAA, te queria decir que amo nuestro amor porque se que siempre puedo contar contigo, :33 me siento muy afortunado al tenerte como novia porke se que tu me amas y yo te amo a ti amor :3, auqnue tengamos problemas me gusta nuestro amor porque se que al final los resolvemos y nos amamos cada vez mas, jeje amo cuando me mimabas en el colegio y ya kiero volver a verte:c, cada tarde te extraño mas mi vida, eres la mejor novia del mundo y la verdad te amo demasiado, amo mucho nuestroamor jeje, me gusta que tengamos tnata conexion y ke incluso desde el 15 de mayo ya nos caiamos muy bien amor :3, aun recuerdo cuando te queria votar de la silla el 15 AJJAS, pero agradezco k no te hayas ido pork si te hubieses ido a otro sitio talvez no estariamos juntos :c, te amo mucho amor ahora estamos en el juego d los relojes ke ni lo entendi amor JAJAJJS, por eso m estoy kedando kieto, eres la niña de mi corazon y nunca lo dudes si?, gracias por ser la mejor novia del mundo y  mi amor, pronto se va a llegar la navidad, seria nuestra segunda navidad juntos :333, te amo mucho, muakmauk eres la mejor del universo 🐈‍⬛💜", foto: "https://i.ibb.co/zVHfzdmT/diacatorce.jpg" },
     { titulo: "Tus lindos ojitos ", texto: "OLAAA MI NIÑA, ya estamos 15 de diciembre :3, te queria decir que amo demasiado tus lindos ojitos una miradita tuya es suficiente para hacerme feliz  todo el dia :3, tienes unos ojitos muy bonitos que me alegran el dia cada que los veo, eres tan linda mi amor :3 jeje te amo, aunque talvez pienses que no, tu eres muy linda y nunca dejare de decirtelo mi vida :3, sabes me encanta tu forma de ser, tus ojitos tu carita todo de ti lo amo demasiado mi niña hermosa, amo  como me nhaces sentir mejor siempre que estoy mal, lo que te hace linda no es solo tu apareicnai mi vida, tambien eres linda por la forma en la que me haces sentir amor, y m porke eres muy especial para mi :3, se que zoy un buen novio algunas veces mi vida y peldon por eso si? a veces me pongo tontito, sabes ya quiero llegar al dia de nuestra boda y estar juntitos en el altar te verias muy linda con tu vesitdo asoik'ldfazfvgkiofka (aunq ni nos va a alcanzar para la boda JKASDNAOOOOO) aunque igualmente seriamos muy felcies amor te amo demasiado mi amorcito de mi corazon  jeje eres la mejor novia del mundo mundo mundo mundo, sabes amo demasiado tu carita tus ojitos todo de ti porque eres la chica mas linda del universo,  nunca dejes de ser mi esposita de mi corazon amor cada dia me enamoro mas de ti y siempre te amare, mi niña te amo mucho muak muak muak muasudjka :333333333333333  ", foto: "https://i.ibb.co/zhWDj5Dx/sixseven.jpg" },
-    { titulo: "Placeholder 16", texto: "placeholder día 16: aquí va  mensaje", foto: "🍅" },
+    { titulo: "Nunca dejes de ser tu ;3", texto: "OLAAA MIAMORCITO :3333 hoy estamos 16 de diciembre y te queria decir como siempre que te mao mucho, todos los dias te lo voy a repetir mi vida :3 y sobre todo te digo algo, nunca cambies mi vida, desde que llegaste a mi vida, mi vida empezo a ser mucho mejor :3 y te lo agradezco demasiado amorcito jeje, nunca cambies porque te amo pork eres tu y no necesito a ndaie mas jeje t lo repetire por siempre, no neceisto a nadie mas mi niña porque tu eres la chica mas ermosa y linda de todo el mundo y no neceisot que cmabies mi amorcito :3 eres muyt linda tal y como eres pork asi me enamore de ti y asi te seguire amando por siempre, gracias por aguantarme siempre y hacerme tan feliz todos los dias mi amor :3   te lo repito demasiado pero graicas por este teclado se sientesuper riko, mi niña gracoas por ser alguien uqe siempre sta cuando me siento mal, gracias por ayudarme en mis malos momentos y te amo demasiado, estoy repitiendo muchas kosas ESK YA ES EL DIA 15 AMOOR, CREIA K IBA A TENERMUCHAS IDEAAS :ccc, pero si es verdad que te amo demasiado y soy capaz de repetirtelo mil veces , ahora si mi niña voy a programar lo del korason clickerjejejee te amo con todo mi corazoncito mi vida, eres la mejor :3", foto: "https://i.ibb.co/8DRJKC5J/mandarina.jpg" },
     { titulo: "Placeholder 17", texto: "placeholder día 17: aquí va  mensaje", foto: "🥕" },
     { titulo: "Placeholder 18", texto: "placeholder día 18: aquí va mensaje", foto: "🌽" },
     { titulo: "Placeholder 19", texto: "placeholder día 19: aquí va  mensaje", foto: "🍄" },
@@ -1310,49 +1350,181 @@ const Mascotas = (function () {
   pintar();
 })();
 
-/* --- corazón clicker --- */
+/* --- corazón clicker + tienda --- */
 const Corazon = (function () {
   const C = CONFIG.corazon || {};
   const $ = id => document.getElementById(id);
   const CLAVE = "adviento_corazon";
-  const zona = $("corazonZona"), btn = $("corazonBtn"), cuenta = $("corazonCuenta");
+  const zona = $("corazonZona"), btn = $("corazonBtn"), cuenta = $("corazonCuenta"), tienda = $("corazonTienda");
+  const MEJORAS = C.mejoras || [];
+  const HITOS = C.hitos || [5, 10, 25];
+  const MAX_OFFLINE = (C.offlineMaxHoras || 5) * 3600;
+  const esFoto = s => /^https?:|\.(png|jpe?g|webp|gif|svg)$/i.test(s || "");
 
-  /* Todo lo que cambia vive aquí. Para ampliar, agrega campos nuevos. */
-  const estado = { clicks: 0, porClick: 1, porSegundo: 0 };
-
-  /* Funciones que se ejecutan cada vez que cambia el estado: f(estado) */
+  /* ESTADO: todo lo que cambia vive aquí y se guarda solo */
+  const estado = { clicks: 0, total: 0, porClick: 1, porSegundo: 0, nivel: {}, vistas: {}, ultima: Date.now() };
   const ganchos = [];
+  let pendiente = null, tAv, sonar = false;
+  const tarjetas = {};
 
   function cargar() {
     try {
       const d = JSON.parse(localStorage.getItem(CLAVE) || "null");
       if (d) Object.assign(estado, d);
     } catch (e) {}
+    estado.nivel = estado.nivel || {};
+    estado.vistas = estado.vistas || {};
+    estado.total = Math.max(estado.total || 0, estado.clicks || 0);
+    if (C.porClick) estado.porClick = C.porClick;
   }
-  function guardar() {
-    try { localStorage.setItem(CLAVE, JSON.stringify(estado)); } catch (e) {}
+  function guardar() { try { localStorage.setItem(CLAVE, JSON.stringify(estado)); } catch (e) {} }
+
+  /* ---- matemáticas de la economía ---- */
+  const nivel = m => estado.nivel[m.id] || 0;
+  const hitosHechos = n => HITOS.filter(h => n >= h).length;
+  const cpsUnidad = m => m.cps * Math.pow(2, hitosHechos(nivel(m)));
+  const cpsDe = m => cpsUnidad(m) * nivel(m);
+  const siguienteHito = n => HITOS.find(h => h > n);
+  const recalcular = () => { estado.porSegundo = MEJORAS.reduce((s, m) => s + cpsDe(m), 0); };
+  function bonito(n) {
+    if (n < 100) return Math.round(n);
+    const p = Math.pow(10, Math.floor(Math.log10(n)) - 1);
+    return Math.round(n / p) * p;
+  }
+  const precioDe = m => bonito(m.base * Math.pow(m.mult || 1.35, nivel(m)));
+  const revelada = m => nivel(m) > 0 || estado.total >= (m.revelar !== undefined ? m.revelar : m.base * 0.5);
+
+  function abreviar(n) {
+    const u = [[1e12, "T"], [1e9, "B"], [1e6, "M"], [1e3, "K"]];
+    for (const [v, s] of u) if (n >= v) return (n / v).toFixed(n / v >= 100 ? 0 : 1).replace(/\.0$/, "") + s;
+    return String(Math.floor(n));
+  }
+  const fmt = n => n < 10000 ? Math.floor(n).toLocaleString("es") : abreviar(n);
+
+  function poner(el, img) {
+    el.innerHTML = "";
+    if (esFoto(img)) { const im = document.createElement("img"); im.src = img; im.alt = ""; el.appendChild(im); }
+    else el.textContent = img || "❓";
   }
 
-  const formato = n => Math.floor(n).toLocaleString("es");
-  function pintar() { cuenta.textContent = formato(estado.clicks); }
+  /* ---- avisos y efectos ---- */
+  function aviso(t, ms) {
+    const a = $("corazonAviso");
+    a.textContent = t; a.classList.add("visible");
+    clearTimeout(tAv); tAv = setTimeout(() => a.classList.remove("visible"), ms || 3500);
+  }
+  function enPantalla() {
+    const r = zona.getBoundingClientRect();
+    return r.top < innerHeight * 0.8 && r.bottom > innerHeight * 0.2 && $("pantallaRegalo").classList.contains("oculta");
+  }
+  function mostrarPendiente() { if (pendiente) { aviso(pendiente, 5500); pendiente = null; } }
 
-  /* Suma, actualiza la pantalla, avisa a los ganchos y guarda */
-  function ganar(n) {
-    estado.clicks += n;
+  function flotar(texto, x, y, clase) {
+    const el = document.createElement("div");
+    el.className = "corazon-mas" + (clase ? " " + clase : "");
+    el.textContent = texto;
+    el.style.left = x + "px"; el.style.top = y + "px";
+    zona.appendChild(el);
+    el.addEventListener("animationend", () => el.remove());
+  }
+  function rebote() { btn.classList.remove("pum"); void btn.offsetWidth; btn.classList.add("pum"); }
+
+  /* ---- pantalla ---- */
+  function pintar() {
+    cuenta.textContent = fmt(estado.clicks);
+    $("corazonCps").textContent = estado.porSegundo > 0 ? "⚡ " + fmt(estado.porSegundo) + " por segundo" : "";
+  }
+
+  function construirTienda() {
+    MEJORAS.forEach(m => {
+      const b = document.createElement("button");
+      b.className = "mejora";
+      b.innerHTML = '<div class="mejora-fila"><span class="mejora-img"></span><div class="mejora-cuerpo"><div class="mejora-nombre"><span class="mn"></span><span class="mejora-nv"></span></div><div class="mejora-desc"></div><div class="mejora-info"></div></div></div><div class="mejora-pie"><span class="mejora-etq"></span><span class="mejora-precio"></span></div><div class="mejora-barra"><div></div></div>';
+      b.addEventListener("click", () => comprar(m));
+      b.addEventListener("animationend", e => { if (e.animationName === "pum") b.classList.remove("compra"); });
+      tienda.appendChild(b);
+      tarjetas[m.id] = { el: b, lista: false };
+    });
+  }
+
+  function actualizarTienda() {
+    MEJORAS.forEach(m => {
+      const t = tarjetas[m.id], el = t.el, q = s => el.querySelector(s);
+      const n = nivel(m), precio = precioDe(m);
+      if (!revelada(m)) {
+        el.classList.add("oculta"); el.classList.remove("casi", "lista");
+        q(".mejora-img").textContent = "🔒"; q(".mejora-img").dataset.ok = "";
+        q(".mn").textContent = "???"; q(".mejora-nv").textContent = "";
+        q(".mejora-desc").textContent = "Jeje esta blokeado, sigue tokando para desbloquearlo";
+        q(".mejora-info").textContent = ""; q(".mejora-etq").textContent = "";
+        q(".mejora-precio").textContent = ""; q(".mejora-barra > div").style.width = "0%";
+        t.lista = false;
+        return;
+      }
+      if (!estado.vistas[m.id]) {
+        estado.vistas[m.id] = 1;
+        if (sonar) aviso("MEJORA DESCUBIERTA :33");
+      }
+      el.classList.remove("oculta");
+      const im = q(".mejora-img");
+      if (!im.dataset.ok) { poner(im, m.img); im.dataset.ok = "1"; }
+      q(".mn").textContent = m.nombre;
+      q(".mejora-nv").textContent = n ? "Nv " + n : "";
+      q(".mejora-desc").textContent = m.desc || "";
+      const sig = siguienteHito(n);
+      q(".mejora-info").textContent = (n ? "Producen " + fmt(cpsDe(m)) + "/s" : "+" + fmt(cpsUnidad(m)) + "/s cada una") + (sig ? " · ×2 al llegar a " + sig : "");
+      q(".mejora-precio").textContent = "💗 " + fmt(precio);
+      const f = Math.min(1, estado.clicks / precio);
+      q(".mejora-barra > div").style.width = (f * 100) + "%";
+      const lista = f >= 1, casi = !lista && f >= 0.7;
+      el.classList.toggle("lista", lista);
+      el.classList.toggle("casi", casi);
+      q(".mejora-etq").textContent = lista ? "COMPRALOO" : casi ? "IA CASIII" : "";
+      if (lista && !t.lista && sonar && typeof Sonido !== "undefined" && Sonido.ding) Sonido.ding();
+      t.lista = lista;
+    });
+  }
+
+  /* ---- núcleo: todo cambio pasa por aquí ---- */
+  function cambio() {
     pintar();
+    actualizarTienda();
     ganchos.forEach(f => f(estado));
     guardar();
   }
+  function ganar(n) { estado.clicks += n; estado.total += n; cambio(); }
 
-  /* Texto que sube y se desvanece dentro de la zona */
-  function flotar(texto, x, y) {
-    const el = document.createElement("div");
-    el.className = "corazon-mas";
-    el.textContent = texto;
-    el.style.left = x + "px";
-    el.style.top = y + "px";
-    zona.appendChild(el);
-    el.addEventListener("animationend", () => el.remove());
+  /* Suma lo producido desde la última vez (sirve para el reloj y para cuando vuelve) */
+  function avanzar(inicial) {
+    const ahora = Date.now();
+    const dt = Math.max(0, (ahora - estado.ultima) / 1000);
+    estado.ultima = ahora;
+    if (estado.porSegundo > 0) {
+      const g = estado.porSegundo * Math.min(dt, MAX_OFFLINE);
+      estado.clicks += g; estado.total += g;
+      if (dt > 60 && g >= 1) {
+        pendiente = "Mientras no estabas ganaste  " + fmt(g) + " 💗 :3" + (dt > MAX_OFFLINE ? " (tope de " + (MAX_OFFLINE / 3600) + " h)" : "");
+        if (!inicial && enPantalla()) mostrarPendiente();
+      }
+    }
+    cambio();
+  }
+
+  function comprar(m) {
+    if (!revelada(m)) return;
+    const precio = precioDe(m), t = tarjetas[m.id];
+    if (estado.clicks < precio) { aviso("Te faltan " + fmt(precio - estado.clicks) + " 💗 amor"); return; }
+    estado.clicks -= precio;
+    estado.nivel[m.id] = nivel(m) + 1;
+    const n = nivel(m);
+    recalcular();
+    t.el.classList.remove("compra"); void t.el.offsetWidth; t.el.classList.add("compra");
+    try { if (navigator.vibrate) navigator.vibrate(30); } catch (e) {}
+    if (HITOS.indexOf(n) !== -1) {
+      aviso("¡" + m.nombre + " ×2! Ahora producen el doblejeje");
+      if (typeof confeti === "function") confeti();
+    } else aviso("" + m.nombre + " nivel " + n + ":3");
+    cambio();
   }
 
   function tocar(e) {
@@ -1360,25 +1532,40 @@ const Corazon = (function () {
     const x = (e.clientX ? e.clientX - r.left : r.width / 2) + (Math.random() * 30 - 15);
     const y = (e.clientY ? e.clientY - r.top : r.height / 2) - 20;
     ganar(estado.porClick);
-    flotar("+" + formato(estado.porClick), x, y);
-    btn.classList.remove("pum"); void btn.offsetWidth; btn.classList.add("pum");
+    flotar("+" + fmt(estado.porClick), x, y);
+    rebote();
     try { if (navigator.vibrate) navigator.vibrate(15); } catch (err) {}
   }
 
-  /* Producción pasiva: hoy porSegundo vale 0, así que no hace nada */
-  setInterval(() => { if (estado.porSegundo > 0) ganar(estado.porSegundo); }, 1000);
-
+  /* ---- arranque ---- */
   $("corazonTitulo").textContent = C.titulo || "";
-  $("corazonEtiqueta").textContent = C.etiqueta || "toques";
+  $("corazonEtiqueta").textContent = C.etiqueta || "corazones";
   $("corazonMsj").textContent = C.mensaje || "";
   btn.textContent = C.icono || "❤️";
   if (CONFIG.corazonLate === false) btn.classList.add("sin-latido");
   cargar();
-  pintar();
+  construirTienda();
+  recalcular();
+  avanzar(true);
+  sonar = true;
+
   btn.addEventListener("click", tocar);
   btn.addEventListener("animationend", e => { if (e.animationName === "pum") btn.classList.remove("pum"); });
 
-  return { estado, ganchos, ganar, flotar, pintar, guardar };
+  setInterval(() => {
+    avanzar(false);
+    if (estado.porSegundo > 0 && !document.hidden) {
+      flotar("+" + fmt(estado.porSegundo), zona.clientWidth / 2 + (Math.random() * 50 - 25), btn.offsetTop + 30, "auto");
+      rebote();
+    }
+  }, 1000);
+  document.addEventListener("visibilitychange", () => avanzar(false));
+  window.addEventListener("pagehide", () => { estado.ultima = Date.now(); guardar(); });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(es => { if (es[0].isIntersecting) mostrarPendiente(); }, { threshold: 0.3 }).observe(zona);
+  }
+
+  return { estado, ganchos, ganar, flotar, pintar, guardar, comprar, recalcular };
 })();
 
 /* --- apertura del regalo --- */
