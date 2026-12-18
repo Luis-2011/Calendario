@@ -403,7 +403,7 @@
     <div class="tienda-titulo">Mejoras</div>
     <div id="corazonTienda"></div>
   </div>
-  <div class="snake-zona"><button id="btnMemoria" class="btn-snake">🃏 Jugar Memoria</button></div>
+  <div class="snake-zona"><button id="btnMemoria" class="btn-snake">Jeje memories</button></div>
   <footer>Feliz navidad mi preciosita :33</footer>
 </div>
 
@@ -490,7 +490,7 @@ const CONFIG = {
   intro: "Mi amor, talvez io no tenga plata para conseguirte un calendario de adviento real, pero puedo hacerte uno con lo que puedo hacer :3, abre uno cada dia",
   año: 2026,
   memoria: {
-    intro: "placeholder: encuentra a todos los integrantes.",
+    intro: "ENKUENTRA ATODOS :33",
     pares: 8,          // parejas por ronda (máximo 8, los de la lista skz)
     tiempo: 60,        // segundos por ronda
     premio: {
@@ -1732,7 +1732,7 @@ const Corazon = (function () {
       const extra = Corazon.premio(mult, seg, P.porcentaje || 0);
       txt = "Premio: ×" + mult + " de corazones durante " + minutos(seg) + (extra > 0 ? " y +" + Corazon.fmt(extra) + " 💗 de regalo" : "") + " 🔥";
     }
-    cierre("¡Lo lograste!", txt);
+    cierre("MUI BIEN AMOOOR", txt);
     try { if (typeof confeti === "function") confeti(); } catch (e) {}
     try { if (typeof Sonido !== "undefined" && Sonido.acierto) Sonido.acierto(); } catch (e) {}
   }
