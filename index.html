@@ -375,6 +375,32 @@ body.madrugada::before { content: ""; position: fixed; inset: 0; z-index: 0; poi
 @keyframes hablaPunto { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
 
 @media (prefers-reduced-motion: reduce) { .luces i, .fugaz, .brillo-p, .copo-giro, .chispa-h { animation: none; } }
+/* --- árbol de recuerdos --- */
+.arbol-zona { max-width: 380px; margin: 28px auto 10px; padding: 18px 14px 16px; border-radius: 18px; border: 1px solid rgba(217,171,69,0.4); background: rgba(0,0,0,0.22); text-align: center; user-select: none; -webkit-user-select: none; }
+.arbol-titulo { font-family: 'Mountains of Christmas', cursive; font-size: 32px; color: var(--rojo-titulo); margin: 0 0 4px; }
+.arbol-sub { font-size: 16px; line-height: 1.45; opacity: .9; margin: 0 auto 12px; max-width: 320px; }
+.arbol-escena { position: relative; width: min(100%, 340px); aspect-ratio: 300 / 360; margin: 0 auto; }
+.arbol-escena > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.arbol-slot { position: absolute; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; border: 2px solid var(--dorado); background: #3a1c28; overflow: hidden; cursor: grab; touch-action: none; display: flex; align-items: center; justify-content: center; font-size: 20px; box-shadow: 0 3px 10px rgba(0,0,0,.5), 0 0 10px rgba(240,210,138,.35); }
+.arbol-slot img, .arbol-mini img, .arbol-ghost img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; -webkit-user-drag: none; }
+.arbol-slot.estrella { border-color: #fff3c9; border-width: 3px; font-size: 28px; box-shadow: 0 0 0 3px rgba(240,210,138,.55), 0 0 22px rgba(255,230,150,.9); }
+.arbol-slot.arrastrando, .arbol-mini.arrastrando { opacity: .35; }
+.arbol-slot.sobre, .arbol-fila.sobre { box-shadow: 0 0 0 3px #f0d28a, 0 0 18px #f0d28a; }
+.arbol-slot:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.arbol-lista { display: flex; flex-direction: column; gap: 6px; margin-top: 14px; text-align: left; }
+.arbol-fila { display: flex; align-items: center; gap: 8px; padding: 5px 8px; border-radius: 12px; border: 1px solid rgba(217,171,69,.3); background: rgba(255,255,255,.05); }
+.arbol-n { width: 38px; flex: none; font-family: Georgia, serif; font-size: 13px; color: var(--dorado-suave); }
+.arbol-mini { width: 38px; height: 38px; flex: none; border-radius: 50%; overflow: hidden; border: 1.5px solid var(--dorado); background: #3a1c28; display: flex; align-items: center; justify-content: center; font-size: 18px; cursor: grab; touch-action: none; }
+.arbol-nombre { flex: 1; min-width: 0; font-size: 17px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.arbol-mov { width: 34px; height: 34px; flex: none; border-radius: 10px; border: 1px solid rgba(217,171,69,.5); background: rgba(255,255,255,.07); color: var(--dorado-suave); font-size: 14px; cursor: pointer; touch-action: manipulation; }
+.arbol-mov:disabled { opacity: .25; cursor: default; }
+.arbol-reset { margin-top: 12px; padding: 8px 18px; border-radius: 999px; border: 1px solid rgba(217,171,69,.5); background: transparent; color: var(--dorado-suave); font-family: 'Cormorant Garamond', serif; font-size: 16px; font-weight: 600; cursor: pointer; }
+.arbol-ghost { position: fixed; z-index: 70; width: 64px; height: 64px; border-radius: 50%; overflow: hidden; border: 2px solid #f0d28a; background: #3a1c28; pointer-events: none; transform: translate(-50%, -50%) scale(1.1); box-shadow: 0 10px 24px rgba(0,0,0,.6), 0 0 18px rgba(240,210,138,.7); display: flex; align-items: center; justify-content: center; font-size: 28px; }
+.arbol-luz { animation: arbolLuz 1.8s ease-in-out infinite; }
+@keyframes arbolLuz { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
+.arbol-brillo { animation: arbolBrillo 2.4s ease-in-out infinite; }
+@keyframes arbolBrillo { 0%, 100% { opacity: .65; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .arbol-luz, .arbol-brillo { animation: none; } }
 </style>
 </head>
 <body>
@@ -447,6 +473,7 @@ body.madrugada::before { content: ""; position: fixed; inset: 0; z-index: 0; poi
     <div class="tienda-titulo">Mejoras</div>
     <div id="corazonTienda"></div>
   </div>
+  <div id="arbolZona" class="arbol-zona"></div>
   <div class="snake-zona"><button id="btnMemoria" class="btn-snake">Jeje memories</button></div>
   <footer>Feliz navidad mi preciosita :33</footer>
 </div>
@@ -530,6 +557,21 @@ const CONFIG = {
   para: "Para: el amor de mi vida (ozea Ashley Juliana Vargas Vega)",
   intro: "Mi amor, talvez io no tenga plata para conseguirte un calendario de adviento real, pero puedo hacerte uno con lo que puedo hacer :3, abre uno cada dia",
   año: 2026,
+  arbol: {
+    activa: true,
+    titulo: "Nuestros recuerdos :3",
+    subtitulo: "Elige tus preferidos en orden miamorcito :3 la estrella es el que mas te gusta 💞.",
+    adornosFijos: true,     fotos: [
+      { id: "f1", titulo: "Karitas juntitas :3", foto: "https://i.ibb.co/KjWtY0xs/IMG-20260920-WA0004.jpg", texto: "Recuerdas esta foto mi vida? m sorprende lo bien ke haya salido miamor, estamos los dos muy juntitos :3 ahi se nota k eres mi alma gemela mi vida :3" },
+      { id: "f2", titulo: "Dos viciosos", foto: "https://i.ibb.co/RpxN6fh9/foto-amigos-cel.jpg", texto: "T acuerdas d esta foto mi niña? yo chi, estabamos viendo el celular komo dos viciosos jeje, aunk no me akuerdo k estabamos jugando o aziendo pero se notabha k nos estabamos niviertiendo pol cierto esa foto si mlan o recuerdo es kuando aun eramos amigos :3" },
+      { id: "f3", titulo: "Jeje doz espositos abrazandose", foto: "https://i.ibb.co/TMvM8L6z/foto-roblox-cueva.jpg", texto: "M acuerdo aun del juego de la cueva era muy bonito :3 segun la fecha de la imagen esta foto la sacamos en marzo pero no se si sea velda, m akuerdo k disfrute mucho este juego :33 me gustaba muchisimo miamor recuerdo que por esos tiempos estabamos mas o menos en los inicios de nuestra relacion :#" },
+      { id: "f4", titulo: "En tu kasita", foto: "https://i.postimg.cc/SjJ2Rmm7/foto-casa-Ashley.jpg", texto: "Esta foto la tomamos en una reunion miamor si mal no rekuerdo era en tu casa :3 ese dia estuvimos muy cariñosos mi vida , en realidad fue un video pero le sake una captura pork no se como poner videos mi vida, nos veiamos muy cariñosos :#" },
+      { id: "f5", titulo: "No m di cuenta de esta foto", foto: "https://i.postimg.cc/4nqKhj32/foto-segundoano.jpg", texto: "Esta foto ni nos dimos kuenta k la sakamos, la tomaron en segundo año y me acuerdo cuando apenas se iba el profe o profa yo m ponia en tu sitio jeje, estabamos muy cariñoso en esa epoca mi vida" },
+      { id: "f6", titulo: "Olimpiadas :3", foto: "https://i.postimg.cc/N5XK8b9r/foto-olimpiadas.jpg", texto: "Es de nuestras primeras fotos juntos :3 y lo peor esk no recuerdo tanto el año en el que fue, lo mas probable es k fue en las olimpiadas de 2024 :3 y e sorprende que en ese tiempo ya eramos muy apegados miamorcito jeje :3, eramos dos niñitos k ahora siguen siendo niños pero en 4to JASJS (oe m di cuenta q este año pasamos a cuarto)" },
+      { id: "f7", titulo: "Kuriosamente fue este año", foto: "https://i.postimg.cc/0zqbVmD7/foto-ayudandoxdd.jpg", texto: "M sorprende k esta foto sea de este año pork nos veiamos algo pequeños mi vida, jeje m estabasa ayudando a ponerme el kordon d brigadier t imaginas el proximo año tmb seamos? AUNK vamos a ser lo del municipio jjeje ni se k vamos a poner de propuesta" },
+      { id: "f8", titulo: "Mi favorita", foto: "https://i.postimg.cc/ydxzwxjL/fotoabrazo.jpg", texto: "Mi amolcito eta kreo k es mi favorita :3 pork estamos abrazaditos mi vida jeje fue este año m acuerdo q habian dejado el aula sin profesores y creo k no vinieron hasta k termino el dia :3, m gusto mucho porq ese mismo dia tambien nos abrazamos mucho mas mi amorcito jeje te amo demasiado, escoge tu orden y me mandas kaptura :3333" }
+    ]
+  },
   decoracion: {
     // Sección 1: Cielo y fondo (ambiente)
     lucesNavidenas: true,       // Guirnalda discreta de foquitos arriba
@@ -660,74 +702,74 @@ const CONFIG = {
   ],
   mascotas: [
     {
-      img: "https://i.ibb.co/v6JBRrYj/ileneledifinonfantcuatromil.png",
+      img: "bardale.png",
       frases: [
-        "OLAAA soy tu esposito real, estoy atrapado en esta pagina porfavor no la cierres si la cierro me muero :c",
-        "Jeje por si no sabias este tiene mas de 14 dialogos, espero tengas paciencia para verlos todos",
+        "pronto va a ser navidad :33",
+        "pazo rapidiismo, parece como si fuese ayer kuando kree el kalendario",
         "Nunca me dejes chi 🥺?",
-        "De hecho intente subir enorme ñam pero no pude porque si no me baneaban la cuenta 🤓",
-        "Te amo con toda mi alma mi niña de mi corazon",
-        "Esto me recuerda a lo que le paso a jax ",
-        "Tengo fio amor",
+        "Bafya llegaron mas tipos desde k kree esto",
+        "LLEGÓ AKINOO, SOY FAAN",
+        "Bafya, se volvio dificil añadir kosas",
+        "Y si armas el arbolito miamorcito?",
         "Six seven sixsevensixseven jejejejejeejejj",
         "Amol me das un abrazo virtual :c?",
         "De hecho esta pagina esta alojada en github, sitio en el cual solo se pueden añadir codigo estatico lo cual signfiica que esta pagina no soporta python ni otros lenguajes 🤓",
-        "Nunca dejes para mañana el aura que puedes farmear hoy, Bardales 2011-2067",
-        "Te contare un secreto de bardale, el no se baña 😲",
-        "Si viste esto dime te amo mi wiwiwiwi",
-        "Siempre vas a ser mi six se mi seven  ",
-        "A mi lado esta el caballerito, es de pocas palabras espero te lleves bien con el :3",
-        "Soy tu esposito en estado virutal jeje estoy atrapadoforever",
-        "Mi amgio de al lado ño abla mucho creo",
-        "Sabias que hubo una epoca donde yo era literalmente depresivo por 2022?",
-        "Sabias que el dia 9 de noviembre de 2026 a la hora de recreo yo si keria chaufa:cJASJS",
-        "Sabias k tu esposito sueña contigo seguido :3?",
-        "Crees q deberia publicar la pagina?",
-        "Me recomiendas añadir un boton para q puedas responder?",
-        "jeje te amo",
+        "T amo muchisimo",
+        "OIEE, m di cuenta q el caballerito siempre se kome todo lo q encuentra",
+        "Me di kuenta k t repito todos los dias demasiado k te amo :3 	",
+        "Eres el amor de mi vida :3",
+        "Ya me di cuenta que el caballerito te esta ligando 😡",
+        "T amo 4 ever",
+        "el kaballerito empezo a ablar 🥺",
+        "Sabias k tu esposito ahora 23 de noviembre se ha viciado a cuphead?",
+        "Mi plato favolito es el lomito saltado :3",
+        "ai ai ai ai ",
+        "voy a dejar activa esta pagina hasta la proxima navidad :3",
+        "oie m quiero ir al espacio",
+        "ojala algun dia darte takis  :3",
         "kada k abres la pagina me haces vivir y cuando la cierras m muero hasta q la vuelvas a abrir :c jeje",
-        "el dia 5 voy a ver si añado algo q te responda con IA jeje"
+        "me olvide de añadir algo que responda con IA "
       ]
     },
     {
-      img: "https://i.ibb.co/1B3J29M/sddsotrocaba.png",
+      img: "caballerito.png",
       frases: [
-        "omg aprendi a hablar",
-        "Jejejeje, soy el jolou nai t metomiaguijon",
+        "de echo ño debereria estar hablando 🤓",
+        "Ola ermosa 🌹",
         "Bardales te ama mucho",
-        "OIEE es normal que tu esposito se vicie jugando hollow knight? digo mi juego?",
-        "tu esposito queria besitos oi dia :c no lo vas a ver en mucho tiempo",
-        "Aunk tu esposo esta pendejito, no te pidio besitos y luego se enojo porq queria besitos esk kreo ke le dba wewecha",
-        "No se komo lo soportas a tu esposito",
-        "Oiee se k eres la esposa d bardales pero estas bien bonita jeje",
+        "Me mate al destello d un intento",
+        "BAFYAA keria armar el arbolito yo solo pero no alcanzo :c",
+        "Oie sabes k es spray?",
+        "Miaumiau",
+        "No m keda este gorro :c",
         "No le digas k te estoy ligando",
-        "Oi no me bañé"
+        "BAFYA hasta aka se siente el calor"
       ]
     },
     {
-      img: "https://i.postimg.cc/FKRVYyTh/Pochi.png",
+      img: "pochita.png",
       frases: [
-        "Oli soy pochita jeje, te acuerdas? eras fan mio por 2024",
-        "Sabias k tu esposito me dijo q a el si le gustaba cuando cantaban ustedes?",
-        "Vi que le regalaste un teclao a tu esposito jeje le encanto",
-        "BAFYAA, creo q el caballerito no abla, seguramente ablara mañana ",
-        "Hay como 4 pelsonajes aka, me siento claustrofobike",
-        "El bardales que esta arriba mio huele feito",
+        "miau miau",
+        "T akjuerdas kuando en 2024 kantabas con tu esposito :3?",
+        "Oieee m pregunto si sigues teniendo a pochita en tu kuarto",
+        "El kaballerito porfin hablo, maldito emo",
+        "M siento claustrofobica",
+        "BAFYAA, quien invito a aquino y a ese tipo 😭",
         "Nunca abandones a tu esposito zi?",
-        "Aun m akuerdo cuando tu y tu esposito ",
-        "Tu esposito me conto ke eres la mejor q siempres le das spray, que sera spray?",
-        "Oieee, sabes k es awita? esk tu noviecito me dijo que a el le gustaba, yo ni idea q sera"
+        "jejejee no se como me puse este gorro",
+        "ya descubri que es spray 😲",
+        "six seven"
       ]
     },
     {
-      img: "https://i.ibb.co/Y40F1Xh5/brra.jpg",
+      img: "asa.jpg",
       frases: [
         "Brrrrrra asa",
-        "Olaaa soy asa de kkk4os",
-        "Oie a tu esposito le dio dengue kreo",
-        "ño le digas a tu  esposito, pero me gustas jeje",
-        "Si esk tu esposito pregunta yo soy tu amante",
-        "El umano  d tu esposito te ama musho musho musho",
+        "OLAA, komo estasbb",
+        "Tu esposito ia se sano jeje",
+        "M di kuenta k el caballerito t esta ligando",
+        "Aquino se comio mi komida",
+        "Tu noviecito t ama demasiado",
         "Tu esposito se aprendio drip pork cantaban",
         "jejeejej añaseoo",
         "naci el 17 de abril del 2006",
@@ -735,9 +777,9 @@ const CONFIG = {
       ]
     },
     {
-      img: "https://i.ibb.co/5h63YfwQ/aquino-Photoroom.png",
+      img: "aquino.png",
       frases: [
-        "OLAAA SOY AKINOO, no prendi stream  pork tu esposito m dijo q tenia q venir",
+        "Keda poquito para navidad",
         "No consegui el token d fortnite :c",
         "Jeje nunca voy a saludar a tu esposito",
         "Tmb me lleve al duxo conmigo",
@@ -750,7 +792,7 @@ const CONFIG = {
       ]
     },
     {
-      img: "https://i.ibb.co/YTVkv1Fx/duxo-Photoroom.png",
+      img: "duxo.png",
       frases: [
         "pendejos men",
         "Malditasea, aquino m obligo a venir aqui encima llegue tarde",
@@ -759,26 +801,26 @@ const CONFIG = {
       ]
     },
     {
-      img: "https://i.ibb.co/GQk4QjLT/Hyunjin-Photoroom.png",
+      img: "hyunjin.png",
       frases: [
-        "BAFYAA LLEGUE TARDEE, SOY HYUNJIIN no se k ago aqui",
+        "YA CASI ES NAVIDAAD",
         "Kuantos corazones tienes?",
-        "Jeje tu esposito es muy afortunado🌹",
+        "OIE me pregunto porq habra un takis mordido",
         "Ay poquitos dialogos pork ya es tarde :c"
       ]
     },
     {
-      img: "https://i.ibb.co/gLGJKLsK/tau.jpg",
+      img: "tau.jpg",
       frases: [
         "K-K-K K4OS :3",
-        "OLAAA, zoi la rapera d k4os tu esposito m mando pork sabia q te gustaba k4os",
+        "SENTIS ESOOO, ES MI NOSTALGIA QOJLDSAKÑCFVKNM",
         "Dice k si sakan peluche d k4os t va a comprar no le creas no tiene plata ",
         "SAbias k la cancion favorita d tu esposito es The one :3?",
         "Uuuu aunnque este error me costo el corazon uuuu uuuuu"
       ]
     }
   ],
-  mascota: "https://i.ibb.co/WNbpWk9q/fefi.png",
+  mascota: "fefi.png",
   frasesEspontaneas: [
     "Olaaa buenas noches ",
     "Tocame jeje",
@@ -786,17 +828,17 @@ const CONFIG = {
     "Ola me abrí de la nada"
   ],
   frases: [
-    "Añaseo, soy felix jeje, dile a Bardales que lo amas mucho mucho",
-    "Oiee, tu esposito me dijo que te ama mucho",
-    "Tu esposito sufrio mucho haciendo esto :c (se va a quedar calvo)",
+    "Ola etrellita tu esposito te quiere decir que te ama mucho",
+    "Aunke  talvez ahora no se hablen mucho tu esposito te sigue amando komo lo hizo el primer dia :3",
+    "Jeje zoi d australia",
     "Sigue dandole klik jeje, soy felix obvio ño soy bardale",
     "OYEE bardales m dijo que ya quiere casarse contigo",
-    "Añaseoooo t compro un vuelo a corea?",
+    "Sixseven",
     "Soy Felix y estos son mis bosques",
-    "Bardales dice que el 3 de diciembre pondra algo mas (No le creas, solamente añadiendo esto ya se cansó :c)",
-    "De hecho esta pagina web esta hecha 90% a mano, la parte interna la hizo bardales mediante javascript y la parte externa la deocracion ya niamciones busco una plantilla aunque ni eso porque le falló",
-    "Tu esposito tuvo que buscar un madafakin tutorial para poder poner el contador",
-    "Añaseoo yia etamos 3 de diciembre, bardales me dijo que nunca te va a abandonar y que te ama mucho, te recomiendo k le des muchos besitos a tu esposito"
+    "T mereces un diploma por ser la mejor",
+    "Eres muy linda :3 t lo dice felix :33",
+    "Tu ezposito ya sabe komo poner kontadores",
+    "T prepare una sorpresa junto con tu esposito :3 mañana la veras  jeje"
   ],
   desde: "2025-09-28T02:00:00-05:00",
   modoPrueba: false,
@@ -824,7 +866,7 @@ const CONFIG = {
     { titulo: "Te amo mas de lo que te imaginas :3", texto: "OLAAA MI VIDAA TE AMO MUICHOOOOO, ya es 20 de diciembre y queadn 4 dias para navidad mi niña hermosa, sabes cuanto te amo mi amorcito :3? te amo mas de lo que te imaginas pork tu eres la mejor del universo nuca lo dudes si? cada q te vas te extraño demasiado , mi amor por ti crece cada dia mas y m sienot muy bien al amarte :3 en nuestra relacion me gusta que podamos ser nosotros mismos y k no nos juzguemos miamorcito :3 amo la confianza que estamso teniendo en estos dias te amo demasiado mi amorcito te extraño por las tardes AJSJ BAFYAA, hoy rompi un quemador de incienso como c diga JASJS, mi amor lo primero que hago al despertar es hablarte y eso demuestra lo mucho que te amo mi vida (aunq luego m vuelvo a dormir ), sabes me gusta mucho hablarte o estar kontigo porq siempre me haces sentir mejor incluso cuando estoy super mal :3, amo todo de ti amo tu forma de ser te amo mas de lo que piensas porque nadie puede imaginarse el infinito :3, t amo con toda mi alma porque el cuerpo se muere y el alma no jeje t amo soy poeta miaumiaumia, estoy aprendiendo a escribir rapido gracias a ti mi vida ermosa d mi corazon, te aom mucho mi princesita linda pronto esposita muak muak muak 💞", foto: "https://i.postimg.cc/nr2fm0h8/miau.jpg" },
     { titulo: "Eres el amor de mi vida ", texto: "HOLAA MI NIÑAAA. cada dia queda menos para navidad y te queria decir lo mucho que te amo, en estos 21 dias que te llevo escribiendo me doy kuenta k ia se me kedo la constumbre d  eskribirte diario jeje, cuando inciie ezto yo creia de que iba a tener ideas para todos los dias mi vida :c te amo demasiado infinito y para mis ojos eres la chica mas linda delm undo mundo munod :3333, sabes nunca deejes de ser tu miamor porke eres la mejor ,  ta cuerdas cuando cantabamos en llamada?? JEJEJE, me gustaba mucho aunq creo k a ti no pork tu eras la unika k cantaba, me aprendi drip ditto y artas cancioens d kpop por ti mi vida, tmb me akuerdo k en tu para ti te salia puras cosas d kpop ño se si aun siga siendo azi amorcito, pelo rekuerdo k en esos tiempos yo kada vez m iba apegando a ti pork nunca la habia pasado tan bien kom alguien mi amorcito :3, , aun rekurdo cuando me ilusionaba pork m eskribias razones por las kuales me kerias :3 y me acuerdo de la primera vez en la que t dije amor jeje estabamos peleados y no ze si funcono mucho :3, recuerdo q ese dia aunque estabamos peleados nos quedamos hasta muy muy muy tarde :# no dejemos que las peleas ganen chi? yo te amo con todo mi corazon y ño kiero k algun dia nos separemos por algo k podamos hablarlo miamorcito, te amo muchisisisimo konfia en mi kuando te sientas mal porke yo siempre voy a estar ahi porke tu siempre lo estuviste mi amor :3 llevamos mucho muhco tiempo juntos y me doy kmuenta k kada dia te conozco mas miamorcito y te amo igual que cuando nos estabamos concoiendo miamor :3 porke se  k eres una persona muy amable bonita y carismatika k siempre con su presencia m pone muy feliz (aunq estemos d vacaiones:c) te amo muchisisismo miamorcito, cada vez keda menos para navidad :333, la verdad aun no tengo listo el texto de navidad 🥺", foto: "https://i.pinimg.com/736x/b0/27/54/b02754af7a0f3a1550d8062771e37c89.jpg" },
     { titulo: "Eres la dueña de mi corazon :3", texto: "OLAAla mi amor te queria decir lo muco que te amo todos los dias te extrñao demasiado jeje, te amo demasiado oi me pase cuphead en un solo dia, me tarde pokito y me sorprende lo pro ke soi jeje te keria decir que realmente eres la dueña de mi corazon, t agradezco por todo lo ke todos los dias haces por mi y por eso kreo k eres la mejor, konfio demasiado en ti miamorcito pol ezo demuestro mi version mas sensible kontgo,eres la mejor novia del universo y te lo herepetido muchisisiimas veces dentro de este kalendario mi vida,  siempre te amare con todo mi corazon y eres la dueña de mi korason jeje tienes las llaves :3, todos los dias te amo mas y mas, desde k entraste a mi vida mi mundo a kambiado demasiado y ha kambiado para  bien mi vida, porke eres mi todo eres mi  mundo entero eres la persona kon la kual yo estare el resto de mis dias :3, te amo muchisisimo miamorcito eres la mejor novia del universo :333 nunca dejare de estar enamorado tuyo miamor en esta y en mil vidas mas sere tuyo y nos amaremos por siempre mi cariñito de mi corazon jeejeje siempre te voy a amar nunca dejare de amarte mi vida ermosa de mi corazon, te amo muchissimoo mi niña hermosa :33", foto: "https://i.pinimg.com/736x/1f/a1/a4/1fa1a48d3d6fc7d8790bde1ad9c1c2ba.jpg" },
-    { titulo: "Placeholder 23", texto: " ", foto: "https://i.pinimg.com/736x/1f/a1/a4/1fa1a48d3d6fc7d8790bde1ad9c1c2ba.jpg" },
+    { titulo: "Estaba sin luz :c", texto: "OLAAA MI NIÑA DE MI CORAZON, te escribo esto sin luz porque se me fue, no te iba a dejar sin tu mensajito diario amorcito, cada día queda menos para Navidad jeje me puse demasiado triste porque no iba a poder actualizar la información página :c lo bueno esk ya había programado lo del arbolito ( Ia lo vas a ver pronto jeje) y SE SUPONE que debería estar guardado ( si no está guardado m voy a volver loco ) amorcito amo todo de ti si? Siempre voy a estar para ti todos los días del universo sabes se siente raro vivir sin tus besos miamorcito, yo ya estaba acostumbrado a mis besitos kuando iba al colegio :c y tmb a tus brazitod :c, t extraño demasiado hay veces en las que me vuelvo a dormir para poder soñar contigo miamorcito, polfavor no me abandones si? Esk nunca nadie me había amado así como tú lo haces kariño, la página la actualizare apenas tenga internet y luz :3 lit ezta todo listo y solo falta el mensajito del día y la canción, me gustaría poner algo de blackpink o last chrismas de blackpink ño che mi vida,no tenía plan sobre k hacer cuando e vaya la luz ☹️☹️☹️ encima no tengo ni datos, amorcito te amo con todo mi corazón voy a dormirme temprano para despertarme temprano y ver si ya hay luz :c(aunqq Gálvez m despierte tarde) m doy cuenta que todo el día pienso en ti, kiero k algún día juegues conmigo mi niña ermosa :c no t lo digo muy seguido pero hay veces q me pongo triste porkk no estás amorcito:c pelo luego se me pasa mi vida, espero k pronto tener internet para poder hablarte muchito mi niña ", foto: "https://i.pinimg.com/736x/1f/a1/a4/1fa1a48d3d6fc7d8790bde1ad9c1c2ba.jpg" },
     { titulo: "Feliz noche buena amor :3", texto: "placeholder día 24: aquí va mensaje", foto: "🍪" }
   ],
 };
@@ -1078,7 +1120,8 @@ const Mascotas = (function () {
     const bExtra = document.createElement("div");
     bExtra.className = "burbuja";
     let el;
-    if (m.img.startsWith("http")) {
+    const esRutaImg = s => /^(https?:|\/|\.|[a-z0-9_-]+\/)/i.test(s) || /\.(png|jpe?g|webp|gif|svg)(\?.*)?$/i.test(s);
+    if (esRutaImg(m.img)) {
       el = document.createElement("img");
       el.src = m.img;
       el.alt = "";
@@ -2096,6 +2139,205 @@ setTimeout(function () {
   /* sección 4: indicador de quién habla */
   if (D.indicadorHablando) body.classList.add("deco-habla");
 }, 0);
+
+/* --- árbol de recuerdos --- */
+(function () {
+  const A = CONFIG.arbol || {};
+  const zona = document.getElementById("arbolZona");
+  if (!zona) return;
+  const FOTOS = (A.fotos || []).slice(0, 8);
+  if (!A.activa || !FOTOS.length) { zona.style.display = "none"; return; }
+  const $ = id => document.getElementById(id);
+  const N = FOTOS.length;
+  const porId = {};
+  FOTOS.forEach(f => { porId[f.id] = f; });
+
+  /* orden guardado: posición 0 = estrella (#1), 1 = #2, ... */
+  const CLAVE = "adviento_arbol_orden";
+  const base = FOTOS.map(f => f.id);
+  let orden = base.slice();
+  try {
+    const g = JSON.parse(localStorage.getItem(CLAVE) || "null");
+    if (Array.isArray(g) && g.length === N && base.every(id => g.indexOf(id) !== -1)) orden = g;
+  } catch (e) {}
+  const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(orden)); } catch (e) {} };
+
+  /* ranuras del árbol, en unidades de un lienzo de 300 x 360 */
+  const SLOTS = [
+    { x: 150, y: 54, s: 52 },   /* estrella (#1) */
+    { x: 150, y: 118, s: 38 },  /* #2 */
+    { x: 122, y: 172, s: 38 },  /* #3 */
+    { x: 178, y: 172, s: 38 },  /* #4 */
+    { x: 108, y: 240, s: 40 },  /* #5 */
+    { x: 192, y: 240, s: 40 },  /* #6 */
+    { x: 88, y: 300, s: 42 },   /* #7 */
+    { x: 212, y: 300, s: 42 }   /* #8 */
+  ];
+
+  const esImg = s => /^https?:|\.(png|jpe?g|webp|gif|svg)(\?.*)?$/i.test(s || "");
+  function fotoEn(el, f, circulo) {
+    const src = f.foto || "";
+    const respaldo = () => { el.innerHTML = ""; el.textContent = src && [...src].length <= 4 ? src : "📷"; };
+    el.innerHTML = "";
+    if (esImg(src)) {
+      const im = document.createElement("img");
+      im.alt = ""; im.draggable = false;
+      if (circulo && f.pos) im.style.objectPosition = f.pos;
+      im.addEventListener("error", respaldo);
+      im.src = src;
+      el.appendChild(im);
+    } else respaldo();
+  }
+
+  /* árbol vectorial */
+  function svgArbol() {
+    let s = '<svg viewBox="0 0 300 360" aria-hidden="true"><defs>' +
+      '<linearGradient id="arbV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f7a55"/><stop offset="1" stop-color="#14402c"/></linearGradient>' +
+      '<radialGradient id="arbHalo"><stop offset="0" stop-color="#fff3c9" stop-opacity=".9"/><stop offset="1" stop-color="#fff3c9" stop-opacity="0"/></radialGradient></defs>' +
+      '<circle class="arbol-brillo" cx="150" cy="52" r="62" fill="url(#arbHalo)"/>' +
+      '<rect x="134" y="318" width="32" height="30" rx="3" fill="#5a3a22"/>' +
+      '<g fill="url(#arbV)" stroke="#0f3323" stroke-width="1.5" stroke-linejoin="round">' +
+      '<polygon points="150,205 25,322 275,322"/><polygon points="150,160 48,275 252,275"/>' +
+      '<polygon points="150,100 74,205 226,205"/><polygon points="150,70 100,135 200,135"/></g>';
+    if (A.adornosFijos) {
+      s += '<g fill="none" stroke="#f0d28a" stroke-width="2" stroke-dasharray="1 5" stroke-linecap="round" opacity=".9">' +
+        '<path d="M108 128 Q150 142 192 128"/><path d="M84 190 Q150 212 216 190"/><path d="M62 262 Q150 292 238 262"/><path d="M38 312 Q150 340 262 312"/></g>';
+      const luces = [[140,96,"#f0d28a"],[162,92,"#ff7a93"],[120,130,"#5fd08e"],[182,132,"#f0d28a"],[150,150,"#ff7a93"],[100,190,"#f0d28a"],[200,190,"#5fd08e"],[150,200,"#f0d28a"],[150,225,"#ff7a93"],[128,262,"#f0d28a"],[172,262,"#5fd08e"],[150,282,"#f0d28a"],[120,312,"#ff7a93"],[180,312,"#5fd08e"]];
+      luces.forEach((l, i) => {
+        s += '<circle class="arbol-luz" cx="' + l[0] + '" cy="' + l[1] + '" r="3.6" fill="' + l[2] + '" style="animation-delay:-' + (i * 0.37).toFixed(2) + 's"/>';
+      });
+    }
+    s += '<polygon class="arbol-brillo" points="150,8 161.2,36.6 191.9,38.4 168.1,57.9 175.9,87.6 150,71 124.1,87.6 131.9,57.9 108.1,38.4 138.8,36.6" fill="#f0d28a" stroke="#fff3c9" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+    return s;
+  }
+
+  /* estructura */
+  zona.innerHTML = "";
+  const tit = document.createElement("div"); tit.className = "arbol-titulo"; tit.textContent = A.titulo || "";
+  const sub = document.createElement("div"); sub.className = "arbol-sub"; sub.textContent = A.subtitulo || "";
+  const escena = document.createElement("div"); escena.className = "arbol-escena"; escena.innerHTML = svgArbol();
+  const lista = document.createElement("div"); lista.className = "arbol-lista";
+  const reset = document.createElement("button"); reset.className = "arbol-reset"; reset.textContent = "Restablecer orden";
+  zona.appendChild(tit); zona.appendChild(sub); zona.appendChild(escena); zona.appendChild(lista); zona.appendChild(reset);
+
+  const slots = [];
+  for (let r = 0; r < N; r++) {
+    const d = SLOTS[r], b = document.createElement("div");
+    b.className = "arbol-slot" + (r === 0 ? " estrella" : "");
+    b.dataset.rank = r;
+    b.setAttribute("role", "button"); b.tabIndex = 0;
+    b.style.left = (d.x / 3) + "%"; b.style.top = (d.y / 3.6) + "%"; b.style.width = (d.s / 3) + "%";
+    b.addEventListener("pointerdown", e => arrastrar(e, b));
+    b.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrir(r); } });
+    escena.appendChild(b); slots.push(b);
+  }
+
+  /* contexto en el modal que ya existe (no toca abrirDia) */
+  const modal = $("modal");
+  const nav = document.querySelector("#modal .nav-dias");
+  new MutationObserver(() => { if (nav && !modal.classList.contains("visible")) nav.style.display = ""; })
+    .observe(modal, { attributes: true, attributeFilter: ["class"] });
+
+  function abrir(r) {
+    const f = porId[orden[r]];
+    $("mIcono").textContent = r === 0 ? "⭐" : "🎄";
+    $("mFecha").textContent = r === 0 ? "★ Estrella (#1)" : "Dekorasion numero #" + (r + 1);
+    $("mTitulo").textContent = f.titulo || "";
+    const mf = $("mFoto"); mf.style.display = "flex"; fotoEn(mf, f, false);
+    $("mMensaje").textContent = f.texto || "";
+    if (nav) nav.style.display = "none";
+    modal.classList.add("visible"); document.body.classList.add("bloqueado");
+    const t = modal.querySelector(".tarjeta"); if (t) t.scrollTop = 0;
+  }
+
+  /* cambios de orden */
+  function intercambiar(a, b) {
+    if (a === b || b < 0 || b >= N) return;
+    const t = orden[a]; orden[a] = orden[b]; orden[b] = t;
+    guardar(); render();
+    try { if (navigator.vibrate) navigator.vibrate(15); } catch (e) {}
+    try { if ((a === 0 || b === 0) && typeof confeti === "function") confeti(); } catch (e) {}
+  }
+
+  function render() {
+    slots.forEach((b, r) => {
+      const f = porId[orden[r]];
+      fotoEn(b, f, true);
+      b.setAttribute("aria-label", (r === 0 ? "Estrella: " : "Adorno " + (r + 1) + ": ") + (f.titulo || ""));
+    });
+    lista.innerHTML = "";
+    orden.forEach((id, r) => {
+      const f = porId[id];
+      const fila = document.createElement("div"); fila.className = "arbol-fila"; fila.dataset.rank = r;
+      const n = document.createElement("span"); n.className = "arbol-n"; n.textContent = (r === 0 ? "★ " : "") + "#" + (r + 1);
+      const mini = document.createElement("span"); mini.className = "arbol-mini"; fotoEn(mini, f, true);
+      mini.addEventListener("pointerdown", e => arrastrar(e, mini));
+      const nom = document.createElement("span"); nom.className = "arbol-nombre"; nom.textContent = f.titulo || "";
+      const sube = document.createElement("button"); sube.className = "arbol-mov"; sube.textContent = "▲"; sube.disabled = r === 0; sube.setAttribute("aria-label", "Subir");
+      const baja = document.createElement("button"); baja.className = "arbol-mov"; baja.textContent = "▼"; baja.disabled = r === N - 1; baja.setAttribute("aria-label", "Bajar");
+      sube.addEventListener("click", () => intercambiar(r, r - 1));
+      baja.addEventListener("click", () => intercambiar(r, r + 1));
+      fila.appendChild(n); fila.appendChild(mini); fila.appendChild(nom); fila.appendChild(sube); fila.appendChild(baja);
+      lista.appendChild(fila);
+    });
+  }
+
+  /* arrastrar (Pointer Events): menos de 8 px = toque, abre el contexto */
+  function arrastrar(ev, el) {
+    if (ev.pointerType === "mouse" && ev.button !== 0) return;
+    const rango = +el.closest("[data-rank]").dataset.rank;
+    const x0 = ev.clientX, y0 = ev.clientY;
+    let activo = false, ghost = null, objetivo = null;
+    try { el.setPointerCapture(ev.pointerId); } catch (e) {}
+
+    function limpiar() {
+      el.removeEventListener("pointermove", mover);
+      el.removeEventListener("pointerup", soltar);
+      el.removeEventListener("pointercancel", cancelar);
+      if (ghost) ghost.remove();
+      if (objetivo) objetivo.classList.remove("sobre");
+      el.classList.remove("arrastrando");
+    }
+    function mover(e) {
+      if (!activo) {
+        if (Math.hypot(e.clientX - x0, e.clientY - y0) < 8) return;
+        activo = true;
+        ghost = document.createElement("div");
+        ghost.className = "arbol-ghost";
+        fotoEn(ghost, porId[orden[rango]], true);
+        document.body.appendChild(ghost);
+        el.classList.add("arrastrando");
+      }
+      ghost.style.left = e.clientX + "px"; ghost.style.top = e.clientY + "px";
+      const t = document.elementFromPoint(e.clientX, e.clientY);
+      let dest = t ? t.closest("[data-rank]") : null;
+      if (dest && +dest.dataset.rank === rango) dest = null;
+      if (dest !== objetivo) {
+        if (objetivo) objetivo.classList.remove("sobre");
+        objetivo = dest;
+        if (objetivo) objetivo.classList.add("sobre");
+      }
+    }
+    function soltar() {
+      const huboArrastre = activo, dest = objetivo;
+      limpiar();
+      if (!huboArrastre) { setTimeout(() => abrir(rango), 30); return; }
+      if (dest) intercambiar(rango, +dest.dataset.rank);
+    }
+    function cancelar() { limpiar(); }
+    el.addEventListener("pointermove", mover);
+    el.addEventListener("pointerup", soltar);
+    el.addEventListener("pointercancel", cancelar);
+  }
+
+  reset.addEventListener("click", () => {
+    orden = base.slice();
+    try { localStorage.removeItem(CLAVE); } catch (e) {}
+    render();
+  });
+
+  render();
+})();
 
 /* --- apertura del regalo --- */
 const caja = document.getElementById("cajaWrap");
